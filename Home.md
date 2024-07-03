@@ -1,0 +1,1 @@
+- [기능별 상세 설명](https://github.com/NamJongtae/ITtem/wiki/%EA%B8%B0%EB%8A%A5%EB%B3%84-%EC%83%81%EC%84%B8-%EC%84%A4%EB%AA%85)
