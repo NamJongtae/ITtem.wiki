@@ -608,7 +608,7 @@ body( json )
 - **Success**
 ```javascript
 { 
-  message: 비밀번호가 변경되었어요."
+  message: "비밀번호가 변경되었어요."
 }
 ```
 
@@ -675,7 +675,10 @@ POST /api/auth/sendVerifyEmail
 #### Req
 body( json )
 ```javascript
-POST /api/auth/sendVerifyEmail
+{
+  email: String,
+  isFindPw?: Boolean,
+}
 ```
 
 <br>
@@ -691,6 +694,13 @@ POST /api/auth/sendVerifyEmail
 
 - **Fail**
 
+&ensp; &ensp; **인증 횟수 초과시 (error code: 403)**
+```javascript
+{
+  ok: false,
+  message: "인증메일 전송, 인증 일일 시도 횟수를 초과하여\n24시간 동안 요청이 제한되요."
+}
+```
 &ensp; &ensp; **인증 횟수 초과시 (error code: 403)**
 ```javascript
 {
@@ -912,3 +922,808 @@ body( json )
 ```
 
 <br>
+
+## 2. 프로필
+### 2-1. 나의 프로필 조회
+#### API
+```javascript
+GET /api/profile
+```
+
+<br>
+
+#### Res
+- **Success**
+```javascript
+{
+  profile: {
+    uid: String,
+    email: String,
+    nickname: String,
+    profileImg: String,
+    profileImgFilename: String,
+    introduce: String,
+    followers: String[],
+    followings: String[],
+    productIds: String[],
+    wishProductIds: String[],
+    saleCount: Number,
+    purchaseCount: Number,
+    transactionCount: Number,
+    reviewInfo: {
+      totalReviewScore: Number,
+      totalReviewCount: Number,
+      reviewPercentage: Number,
+      reviewTags: Number[],
+    },
+    reviewPercentage: Number,
+  },
+  message: "프로필 조회에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰 만료시 (error code: 401)**
+```javascript
+{
+ message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **유저가 존재하지 않을 시 (error code: 404)**
+```javascript
+{
+ message: "유저가 존재하지 않습니다.\n로그인 정보를 확인해주세요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message: "프로필 조회에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
+
+### 2-2. 프로필 수정
+#### API
+```javascript
+PATCH /api/profile
+```
+
+<br>
+
+#### Req
+body( json )
+```javascript
+{
+  profileEditData : {
+    profileImg?: String,
+    profileImgFilename?: String,
+    nickname?: String,
+    introduce?: String,
+  }
+}
+```
+
+#### Res
+- **Success**
+```javascript
+{
+  profile: {
+    profileImg: String,
+    nickname: String,
+    introduce: String,
+  },
+  message: "프로필을 수정했어요."
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+ message: "만료된 토큰이에요"
+}
+```
+
+&ensp; &ensp; **중복된 닉네임인 경우 (error code: 401)**
+```javascript
+{
+ message: "중복된 닉네임 입니다."
+}
+```
+
+&ensp; &ensp; **프로필 수정 실패시 (error code: 500)**
+```javascript
+{
+ message: "프로필 수정에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message: "프로필 수정에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+### 2-3. 프로필 팔로워 목록 조회
+#### API
+```javascript
+POST /api/profile/followers?cursor={cursor}&limit={limit}
+```
+
+<br>
+
+#### Req
+body( json )
+```javascript
+{
+  userIds: String[], //팔로우한 유저 ID 목록
+}
+```
+query
+```javascript
+{
+  cursor?: String,
+  limit?: Number,
+}
+```
+
+<br>
+
+#### Res
+- **Success**
+```javascript
+{
+  followers: {
+    nickname: String,
+    profileImg: String,
+    followers: String[],
+    followings: String[],
+    reviewPercentage: Number,
+    uid: String,
+    productIds: String[]
+  }[],
+  message: "팔로워 목록 조회에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **팔로우한 유저 ID 목록이 없는 경우 (error code: 422)**
+```javascript
+{
+ message: "팔로워 유저 아이디 목록이 존재하지 않아요."
+}
+```
+
+&ensp; &ensp; **유저 팔로워 목록이 없는 경우 (error code: 404)**
+```javascript
+{
+ message: "팔로워 목록이 존재하지 않아요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message: "팔로워 목록 조회에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
+
+### 2-4. 프로필 팔로잉 목록 조회
+#### API
+```javascript
+POST /api/profile/followings
+```
+
+<br>
+
+#### Req
+body( json )
+```javascript
+{
+  userIds: String[], // 팔로잉한 유저 ID 목록
+}
+```
+
+query
+```javascript
+{
+  cursor?: String,
+  limit?: Number,
+}
+```
+
+<br>
+
+#### Res
+- **Success**
+```javascript
+{
+  followings: {
+    nickname: String,
+    profileImg: String,
+    followers: String[],
+    followings: String[],
+    reviewPercentage: Number,
+    uid: String,
+    productIds: String[]
+  }[],
+  message: "팔로잉한 목록 조회에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **팔로잉 유저 ID 목록이 없는 경우 (error code: 422)**
+```javascript
+{
+ message: "팔로잉 유저 아이디 목록이 존재하지 않아요."
+}
+```
+
+&ensp; &ensp; **유저 팔로잉 목록이 없는 경우 (error code: 404)**
+```javascript
+{
+ message: "팔로잉 목록이 존재하지 않아요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message: "팔로잉 목록 조회에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
+
+### 2-5. 프로필 상품 목록 조회
+#### API
+```javascript
+POST /api/profile/product?category={category}&limit={limit}&cursor={cursor}
+```
+
+<br>
+
+### Req
+body( json )
+```javascript
+{
+ productIds: String[],
+}
+```
+
+query
+```javascript
+{
+  category?: String,
+  cursor?: String,
+  limit?: Number,
+}
+```
+
+<br>
+
+### Res
+- **Success**
+```javascript
+{
+  products: {
+  _id: String,
+  name: String,
+  description: String,
+  uid: String,
+  createdAt: String,
+  status: String,
+  block: Boolean,
+  imgData: [{name:String , url: String }],
+  price: Number,
+  location: String,
+  sellType: String,
+  category: String,
+  }[],
+  message: "유저 상품 목록 조회에 성공했어요."
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **상품 ID 목록이 없는 경우 (error code: 422)**
+```javascript
+{
+ message: "유저 상품 아이디 목록이 없어요."
+}
+```
+
+&ensp; &ensp; **유저 상품 목록이 없는 경우 (error code: 404)**
+```javascript
+{
+ message: "유저 상품 목록이 존재하지 않아요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message: "유저 상품 목록 조회에 실패했어요.\n잠시 후 다시 시도해주세요"
+}
+```
+
+<br>
+
+### 2-6. 프로필 찜 목록 조회
+#### API
+```javascript
+POST /api/profile/wish?cursor={cursor}&limit={limit}
+```
+
+#### Req
+body( json )
+```javascript
+{
+  wishProductIds: String[],
+}
+
+query
+```javascript
+{
+  cursor?: String,
+  limit?: Number,
+}
+```
+
+<br>
+
+#### Res
+- **Success**
+```javascript
+{
+  products: {
+    _id: String,
+    price: Number,
+    name: String,
+    imgData: { url: String, name: String },
+    createdAt: String,
+    location: Strig,
+  },
+  message: "찜 목록 조회에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **찜 목록 ID가 없는 경우 (error code: 422)**
+```javascript
+{
+ message: "찜 목록 ID가 필요합니다."
+}
+```
+
+&ensp; &ensp; **찜 목록이 없을 시 (error code: 404)**
+```javascript
+{
+ message: "찜 목록이 없어요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message: "찜 목록 조회에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+### 2-7. 유저 찜 목록 삭제
+#### API
+```javascript
+DELETE /api/profile/wish
+```
+
+<br>
+
+#### Req
+body( json )
+```javascript
+{
+   wishProductIds: String[],
+}
+```
+
+<br>
+
+#### Res
+- **Success**
+```javascript
+{
+  wishProductIds: String[],
+  message: "찜 목록 삭제에 성공했어요."
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **찜 목록 ID가 없는 경우 (error code: 422)**
+```javascript
+{
+ message: "삭제할 찜 목록 아이디가 없어요."
+}
+```
+
+&ensp; &ensp; **찜 목록 삭제 실패 시 (error code: 500)**
+```javascript
+{
+ message: "찜 목록 삭제에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message: "찜 목록 삭제에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
+
+### 2-8. 유저 프로필 조회
+#### API
+```javascript
+GET /api/:uid/profile
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+  uid: String,
+}
+```
+
+<br>
+
+#### Res
+- **Success**
+```javscript
+{
+  profile: {
+    nickname: String,
+    profileImg: String,
+    introduct: String,
+    productIds: String[],
+    saleCount: Number,
+    purchaseCount: Number,
+    transactionCount: Number,
+    followers: String[],
+    followings: String[],
+    reviewInfo: {
+      totalReviewCount: Number,
+      totalReviewScore: Number,
+      reviewTags: Number[],
+      reviewPercentage: Number,
+    },
+    uid: String,
+  },
+  message: "유저 프로필 조회에 성공했어요.",
+}
+
+```
+
+- **Fail**
+
+&ensp; &ensp; **유저 ID가 없는 경우 (error code: 500)**
+```javascript
+{
+ message: "유저 아이디가 없어요."
+}
+```
+
+&ensp; &ensp; **존재하지 않는 유저인 경우 (error code: 404)**
+```javascript
+{
+ message: "유저가 존재하지 않아요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"유저 프로필 조회에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
+
+### 2-9. 유저 팔로우
+#### API
+```javascript
+POST /api/profile/:uid/follow
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+  uid: String
+}
+```
+
+<br>
+
+#### Res
+- **Success**
+```javascript
+{
+  message: "유저 팔로우에 성공했어요."
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **유저 ID가 없는 경우 (error code: 422)**
+```javascript
+{
+ message:"팔로우할 유저 아이디가 없어요."
+}
+```
+
+&ensp; &ensp; **존재하지 않는 유저인 경우 (error code: 404)**
+```javascript
+{
+ message:"유저가 존재하지 않아요."
+}
+```
+
+&ensp; &ensp; **자신을 팔로우한 경우 (error code: 409)**
+```javascript
+{
+ message:"자신을 팔로우 할 수 없어요."
+}
+```
+
+&ensp; &ensp; **이미 팔로우한 유저인 경우 (error code: 409)**
+```javascript
+{
+ message:"이미 팔로우한 유저입니다."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"유저 팔로우에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+### 2-10. 유저 언팔로우
+#### API
+```javascript
+POST /api/profile/:uid/follow
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+  uid: String
+}
+```
+
+<br>
+
+#### Res
+- **Success**
+```javascript
+{
+  message: "유저 언팔로우에 성공했어요."
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **유저 ID가 없는 경우 (error code: 422)**
+```javascript
+{
+ message:"언팔로우할 유저 아이디가 없어요."
+}
+```
+
+&ensp; &ensp; **존재하지 않는 유저인 경우 (error code: 404)**
+```javascript
+{
+ message:"유저가 존재하지 않아요."
+}
+```
+
+&ensp; &ensp; **자신을 언팔로우한 경우 (error code: 409)**
+```javascript
+{
+ message:"자신을 언팔로우 할 수 없어요."
+}
+```
+
+&ensp; &ensp; **이미 언팔로우한 유저인 경우 (error code: 409)**
+```javascript
+{
+ message:"이미 언팔로우한 유저입니다."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"유저 언팔로우에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+### 2-11. 유저 리뷰 목록 조회
+#### API
+```javascript
+GET /api/profile/:uid/review
+```
+
+#### Req
+query
+```javascript
+{
+  uid: String,
+}
+```
+
+<br>
+
+#### Res
+- **Success**
+```javascript
+{
+  reviews: {
+    reviewTags: Number[],
+    sellerId: String,
+    _id: String,
+    reviewScore: Number,
+    productName: String,
+    productId: String,
+    reviewContent: String,
+    createdAt: String,
+    reviewer: {
+      nickname: String,
+      profileImg: String,
+      uid: String,
+    },
+  },
+  message: "리뷰 목록 조회에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **유저 ID가 없는 경우 (error code: 422)**
+```javascript
+{
+ message:"유저 아이디가 없어요."
+}
+```
+
+&ensp; &ensp; **존재하지 않는 유저인 경우 (error code: 404)**
+```javascript
+{
+ message:"유저가 존재하지 않아요."
+}
+```
+
+&ensp; &ensp; **리뷰 목록이 없는 경우 (error code: 404)**
+```javascript
+{
+ message:"리뷰 목록이 없어요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"리뷰 목록 조회에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
+
+## 3. 상품
+### 3-1. 상품 조회
+
+### 3-2. 상품 검색
+
+### 3-3. 오늘의 상품 조회
+
+### 3-4. 상품 업로드
+
+### 3-5. 상품 수정
+
+### 3-6. 상품 구매
+
+### 3-7. 상품 리뷰 조회
+
+### 3-7. 상품 리뷰 작성
+
+### 3-8. 상품 찜
+
+### 3-9 상품 찜해제
+
+### 3-10. 상품 조회수 증가
+
+### 3-11. 상품 구매 취소
+
+### 3-12. 상품 구매 철회
+
+### 3-13. 상품 인수 확인
+
+### 3-14. 상품 반품
+
+### 3-15. 상품 반품 철회
+
+### 3-16. 상품 구매 요청 확인
+
+### 3-17. 상품 구매 요청 거절
+
+### 3-18. 상품 전달 확인
+
+### 3-19. 상품 취소 요청 확인
+
+### 3-20. 상품 취소 요청 거절
+
+### 3-21. 상품 반품 요청 확인
+
+### 3-22. 상품 반품 요청 거절
+
+<br>
+
+## 4. 거래 정보
+### 4-1. 판매 거래 정보 조회
+
+### 4-2. 구매 거래 정보 조회
+
+<br>
+
+## 5. 채팅
+### 5-1. 채팅방 조회
+
+### 5-2. 채팅방 입장
+
+### 5-3. 채팅방 퇴장
+
+### 5-4. 채팅방 나가기
+
+### 5-5. 채팅방 삭제
+
+### 5-6. 채팅방 메세지 전송
+
+<br>
+
+## 6. 알림 메세지
+### 6-1. 알림 메세지 조회
+
+### 6-2. 알림 메세지 전체 삭제
+
+### 6-3. 알림 메세지 전체 읽음
+
+### 6-4. 알림 메세지 삭제
+
+### 6-5. 알림 메세지 읽음
+
+
+
+
+
