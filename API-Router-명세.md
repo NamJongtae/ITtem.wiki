@@ -61,8 +61,8 @@
 | [3-26](#3-26-상품-반품-요청-확인)  | 상품 반품 요청 확인            | PATCH   | /api/product/:productId/sales/return-confirmation     |
 | [3-27](#3-27-상품-반품-요청-거절)  | 상품 반품 요청 거절            | PATCH   | /api/product/:productId/sales/return-reject           |
 | [**4. 거래 정보**](#4-거래-정보)      |
-| [4-1](#4-1-판매-거래-정보-조회)  | 판매 거래 정보 조회            | GET   | /api/sales-trading?cursor={cursor}&limit={limt}&status={status}&search={search} |
-| [4-2](#4-2-구매-거래-정보-조회)  | 구매 거래 정보 조회            | GET   | /api/purchase-trading?cursor={cursor}&limit={limt}&status={status}&search={search}  |
+| [4-1](#4-1-판매-거래-정보-조회)  | 판매 거래 정보 조회            | GET   | /api/trading/sales?cursor={cursor}&limit={limt}&status={status}&search={search} |
+| [4-2](#4-2-구매-거래-정보-조회)  | 구매 거래 정보 조회            | GET   | /api/trading/purchase?cursor={cursor}&limit={limt}&status={status}&search={search}  |
 | [**5. 채팅**](#5-채팅)      |
 | [5-1](#5-1-채팅방-조회)  | 채팅방 조회                    | POST   | /api/chat                          |
 | [5-2](#5-2-채팅방-삭제)  | 채팅방 삭제                    | DELETE | /api/product/:chatRoomId          |
