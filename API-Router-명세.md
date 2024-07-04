@@ -885,13 +885,13 @@ body( json )
 ### 1-16. 로그아웃
 #### API
 ```javascript
-POST /api/auth/signout
+GET /api/auth/signout
 ```
 
 <br>
 
-#### Req
-body( json )
+#### Res
+- **Success**
 ```javascript
 {
   message: "로그아웃에 성공했어요." 
@@ -903,10 +903,8 @@ body( json )
 {
  message: "카카오 계정은 별도의 로그아웃이 필요해요." 
 }
+```
 
-<br>
-
-#### Res
 - **Fail**
 
 &ensp; &ensp; **유효하지 않은 토큰인 경우 (error code: 403)**
