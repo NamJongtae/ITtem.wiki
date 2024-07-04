@@ -1,6 +1,11 @@
 # API Router 명세
 
-## 0. 전체 엔드 포인트
+## 0. 전체 API 엔드 포인트
+<details>
+<summary>전체 API 엔드 포인트 보기</summary>
+
+<br>
+
 | 번호  | 기능                           | 메서드 | 엔드포인트                         |
 | ----- | ------------------------------ | ------ | ---------------------------------- |
 | [**1. 유저**](#1-유저)      |
@@ -18,8 +23,9 @@
 | [1-12](#1-12-이메일-인증)  | 이메일 인증                    | POST   | /api/auth/verfiyEmail              |
 | [1-13](#1-13-유저-인증)  | 유저 인증                      | GET    | /api/auth/user                     |
 | [1-14](#1-14-세션-쿠키-확인)  | 세션 쿠키 확인                 | GET    | /api/auth/session                  |
-| [1-15](#1-15-토큰-삭제)  | 토큰 삭제                      | DELETE | /api/auth/deleteToken              |
-| [1-16](#1-16-로그아웃)  | 로그아웃                       | GET    | /api/auth/signout                  |
+| [1-15](#1-15-토큰-재발급) | 토근 재발급 | POST | /api/auth/refreshToken |
+| [1-16](#1-16-토큰-삭제)  | 토큰 삭제                      | DELETE | /api/auth/deleteToken              |
+| [1-17](#1-17-로그아웃)  | 로그아웃                       | GET    | /api/auth/signout                  |
 | [**2. 프로필**](#2-프로필)      |
 | [2-1](#2-1-나의-프로필-조회)  | 나의 프로필 조회               | GET    | /api/profile                       |
 | [2-2](#2-2-프로필-수정)  | 프로필 수정                    | PATCH  | /api/profile                       |
@@ -77,6 +83,7 @@
 | [6-4](#6-4-알림-메세지-삭제)  | 알림 메세지 삭제               | DELETE | /api/notification/:messageId      |
 | [6-5](#6-5-알림-메세지-읽음)  | 알림 메세지 읽음               | PATCH  | /api/notification/:messageId      |
 
+</details>
 
 <br>
 
@@ -122,7 +129,8 @@ body( json )
 &ensp; &ensp; **이메일 혹은 비밀번호가 없는 경우 (error code: 422)**
 ```javascript
 {
-  message: "유효하지 않은 값이 있어요."
+  message: "유효하지 않은 값이 있어요.",
+  error: String[], // 에러가 발생한 값들
 }
 
 ```
@@ -926,7 +934,41 @@ GET /api/auth/session
 
 <br>
 
-### 1-15. 토큰 삭제
+### 1-15. 토큰 재발급
+#### API
+```javascript
+POST /api/auth/refresh
+```
+
+<br>
+
+#### Res
+- **Success**
+```javascript
+{ 
+  message: "토큰이 발급 됬어요." 
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **리프레쉬 토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "세션이 만료됬어요.",  
+}
+```
+
+&ensp; &ensp; **토큰 발급에 실패한 경우 (error code: 500)**
+```javascript
+{
+  message: "토큰 발급에 실패 했어요.",  
+}
+```
+
+<br>
+
+### 1-16. 토큰 삭제
 #### API
 ```javascript
 DELETE /api/auth/deleteToken
@@ -962,7 +1004,7 @@ body( json )
 
 <br>
 
-### 1-16. 로그아웃
+### 1-17. 로그아웃
 #### API
 ```javascript
 GET /api/auth/signout
@@ -1044,7 +1086,7 @@ GET /api/profile
 
 - **Fail**
 
-&ensp; &ensp; **토큰 만료시 (error code: 401)**
+&ensp; &ensp; **만료된 토큰인 경우  (error code: 401)**
 ```javascript
 {
  message: "만료된 토큰이에요."
@@ -1383,6 +1425,13 @@ query
 
 - **Fail**
 
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
 &ensp; &ensp; **찜 목록 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
@@ -1432,6 +1481,13 @@ body( json )
 ```
 
 - **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
 
 &ensp; &ensp; **찜 목록 ID가 없는 경우 (error code: 422)**
 ```javascript
@@ -1553,6 +1609,13 @@ query
 
 - **Fail**
 
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
 &ensp; &ensp; **유저 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
@@ -1617,6 +1680,13 @@ query
 ```
 
 - **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
 
 &ensp; &ensp; **유저 ID가 없는 경우 (error code: 422)**
 ```javascript
@@ -1727,27 +1797,871 @@ query
 <br>
 
 ## 3. 상품
+
 ### 3-1. 상품 조회
+#### API
+```javascript
+GET /api/product?cursor={cursor}&limit={limit}&category={category}&location={location}
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+  cursor?: String,
+  category?: String,
+  limit?: Number,
+  location?: String,
+}
+```
+
+<br>
+
+#### Res
+- **Success**
+```javascript
+{
+  products: {
+  _id: String,
+  name: String,
+  description: String,
+  uid: String,
+  createdAt: String,
+  status: String,
+  block: Boolean,
+  imgData: { url: String, url: String },
+  price: Number,
+  location: String,
+  sellType: String,
+  category: String,
+ }[],
+  message:"상품 조회에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **상품이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+ message:"상품이 존재하지 않아요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"리뷰 목록 조회에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
 
 ### 3-2. 상품 검색
+#### API
+```javascript
+GET /api/product/search?cursor={cursor}&limit={limit}&category={category}&keyword={keyword}
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+  cursor?: String,
+  category?: String,
+  limit?: Number,
+  keyword?: String,
+}
+```
+
+<br>
+
+#### Res
+- **Success**
+```javascript
+{
+  products: {
+  _id: String,
+  name: String,
+  description: String,
+  uid: String,
+  createdAt: String,
+  status: String,
+  block: Boolean,
+  imgData: { url: String, url: String },
+  price: Number,
+  location: String,
+  sellType: String,
+  category: String,
+ }[],
+  message: "검색에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **검색어가 없는 경우 (error code: 422)**
+```javascript
+{
+ message:"검색어가 존재하지 않아요."
+}
+```
+
+&ensp; &ensp; **상품이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+ message:"상품이 존재하지 않아요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"검색에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
 
 ### 3-3. 오늘의 상품 조회
+#### API
+```javascript
+GET /api/product/today?cursor={cursor}&limit={limit}
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+  cursor?: String,
+  limit?: Number,
+}
+```
+
+<br>
+
+#### Res
+- **Success**
+```javascript
+{
+  products: {
+  _id: String,
+  name: String,
+  description: String,
+  uid: String,
+  createdAt: String,
+  status: String,
+  block: Boolean,
+  imgData: { url: String, url: String },
+  price: Number,
+  location: String,
+  sellType: String,
+  category: String,
+ }[],
+  message: "상품 조회에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **상품이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+ message:"오늘의 상품이 존재하지 않아요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"상품 조회에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
 
 ### 3-4. 상품 업로드
+#### API
+```javascript
+POST /api/product/upload
+```
+
+<br>
+
+#### Req
+body( json )
+```javascript
+{
+  productData: {
+    name: String,
+    description: String,
+    uid: String,
+    imgData: { url: String, name: String },
+    price: Number,
+    location: String,
+    sellType: String,
+    category: String,
+    condition: String,
+    returnPolicy: String,
+    transaction: String,
+    deliveryFee: String,
+  },
+}
+```
+
+<br>
+
+#### Res
+- **Success**
+```javascript
+{
+  product: {
+    name: String,
+    description: String,
+    uid: String,
+    imgData: { url: String, name: String },
+    price: Number,
+    location: String,
+    sellType: String,
+    category: String,
+    condition: String,
+    returnPolicy: String,
+    transaction: String,
+    deliveryFee: String,
+  },
+  message: "상품 등록에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **필수 입력 값이 없거나 유효하지 않은 값이 있는 경우 (error code: 422)**
+```javascript
+{
+  message: "유효하지 않은 값이 있어요.",
+  error: String[], // 에러가 발생한 값들
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"상품 등록에 실패하였어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
 
 ### 3-5. 상품 상세
+#### API
+```javascript
+GET /api/product/:productId
+```
+
+<br>
+
+#### Req
+query 
+```javascript
+{
+  productId: String,
+}
+```
+
+<br>
+
+#### Res
+- **Success**
+```javascript
+{
+  productData: {
+    _id: String,
+    name: String,
+    description: String,
+    uid: String,
+    createdAt: String,
+    status: String,
+    block: Boolean,
+    reportCount: Number,
+    reportUserIds: String[],
+    wishCount: Number,
+    wishUserIds: String[],
+    viewCount: Number,
+    imgData: { url: String, name: String },
+    price: Number,
+    location: String,
+    sellType: String,
+    category: String,
+    condition: String,
+    returnPolicy: String,
+    transaction: String,
+    deliveryFee: String,
+  },
+  message: "상품 조회에 성공했어요."
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **상품 ID가 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "상품 아이디가 없어요.",
+}
+```
+
+&ensp; &ensp; **상품이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+ message:"상품이 존재하지 않아요."
+}
+```
+
+&ensp; &ensp; **블라인드 처리된 상품인 경우 (error code: 409)**
+```javascript
+{
+ message:"신고에 의해 블라인드 처리된 상품이에요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"상품 조회에 실패하였어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
 
 ### 3-6. 상품 수정
 
+#### API
+```javascript
+PATCH /api/product/:productId
+```
+
+<br>
+
+#### Req
+body( json )
+```javascript
+{
+  productEditData: {
+    name?: String,
+    description?: String,
+    imgData?: { url: String, name: String },
+    price?: Number,
+    location?: String,
+    sellType?: String,
+    category?: String,
+    condition?: String,
+    returnPolicy?: String,
+    transaction?: String,
+    deliveryFee?: String,
+  },
+}
+```
+
+query
+```javascript
+{
+  productId: String
+}
+```
+
+<br>
+
+#### Res
+- **Success**
+```javascript
+{
+  product: {
+    _id: String,
+    name: String,
+    description: String,
+    uid: String,
+    createdAt: String,
+    status: String,
+    block: Boolean,
+    reportCount: Number,
+    reportUserIds: String[],
+    wishCount: Number,
+    wishUserIds: String[],
+    viewCount: Number,
+    imgData: { url: String, name: String },
+    price: Number,
+    location: String,
+    sellType: String,
+    category: String,
+    condition: String,
+    returnPolicy: String,
+    transaction: String,
+    deliveryFee: String,
+  },
+  message: "상품 수정에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **상품 ID가 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "상품 아이디가 없어요."
+}
+```
+
+&ensp; &ensp; **상품 수정 데이터가 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "상품 수정 데이터가 없어요."
+}
+```
+
+&ensp; &ensp; **상품 판매자가 아닌 경우 (error code: 401)**
+```javascript
+{
+  message: "잘못된 요청이에요.\n로그인 정보를 확인해주세요."
+}
+```
+
+&ensp; &ensp; **거래중인 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "거래중인 상품은 수정할 수 없어요.",
+}
+```
+
+&ensp; &ensp; **판매된 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "판매된 상품은 수정할 수 없어요.",
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"상품 수정에 실패하였어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
+
 ### 3-7. 상품 삭제
+#### API
+```javascript
+DELETE /api/product/:productId
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+  productId: String
+}
+```
+
+<br>
+
+#### Res
+- **Success**
+```javascript
+{
+  message: "상품이 삭제됬어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "상품 아이디가 없어요."
+}
+```
+
+&ensp; &ensp; **상품이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+  message: "상품이 존재하지 않아요."
+}
+```
+
+&ensp; &ensp; **상품 판매자가 아닌 경우 (error code: 401)**
+```javascript
+{
+  message: "잘못된 요청이에요.\n로그인 정보를 확인해주세요."
+}
+```
+
+&ensp; &ensp; **거래중인 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "거래중인 상품은 삭제할 수 없어요.",
+}
+```
+
+&ensp; &ensp; **판매된 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "판매된 상품은 삭제할 수 없어요.",
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"상품 삭제에 실패하였어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
 
 ### 3-8. 상품 구매
+#### API
+```javascript
+POST /api/product/:productId/purchase
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+ productId: String,
+}
+```
+
+<br>
+
+#### res
+- **Success**
+```javascript
+{
+  message: "상품 구매에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "상품 아이디가 없어요."
+}
+```
+
+&ensp; &ensp; **상품이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+  message: "상품이 존재하지 않아요."
+}
+```
+
+&ensp; &ensp; **거래중인 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "이미 거래중인 상품이에요.",
+}
+```
+
+&ensp; &ensp; **판매된 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "이미 판매된 상품이에요.",
+}
+```
+
+&ensp; &ensp; **판매 상품 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "판매 상품 거래 정보가 없어요.",
+}
+```
+
+&ensp; &ensp; **상품 구매에 실패한 경우 (error code: 500)**
+```javascript
+{
+ message:"상품 구매에 실패하였어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"상품 구매에 실패하였어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
 
 ### 3-9. 상품 신고
 
+#### API
+```javascript
+PATCH /api/product/:productId/report
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+  productId: String
+}
+```
+
+<br>
+
+#### res
+- **Success**
+```javascript
+{
+  message: "상품 신고에 성공했어요.",
+}
+```
+
+&ensp; &ensp; **상품이 블라인드 처리된 경우**
+```javascript
+{
+  message: "상품 신고가 누적되어 블라인드 처리되었어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "상품 아이디가 없어요."
+}
+```
+
+&ensp; &ensp; **상품이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+  message: "상품이 존재하지 않아요."
+}
+```
+
+&ensp; &ensp; **이미 판매된 상품인 경우" (error code: 409)**
+```javascript
+{
+  message: "이미 판매된 상품은 신고할 수 없어요."
+}
+```
+
+&ensp; &ensp; **이미 신고한 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "이미 신고한 상품이에요."
+}
+```
+
+&ensp; &ensp; **본인 상품을 신고한 경우 (error code: 409)**
+```javascript
+{
+  message: "본인 상품은 신고할 수 없어요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"상품 신고에 실패하였어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
+
 ### 3-10. 상품 리뷰 조회
 
+#### API
+```javascript
+POST /api/product/:productId/review
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+ productId: String,
+}
+```
+
+<br>
+
+#### res
+- **Success**
+```javascript
+{
+  review: {
+    reviewScore: Number,
+    reviewTags: Number[],
+    reviewContent: String,
+    reviewer: {
+      nickname: String,
+      profileImg: String,
+    }
+  },
+  message: "상품 리뷰 조회에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "상품 아이디가 없어요."
+}
+```
+
+&ensp; &ensp; **리뷰가 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+  message: "상품 리뷰가 없어요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"상품 리뷰 조회에 실패하였어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
+
 ### 3-11. 상품 리뷰 작성
+#### API
+```javascript
+GET /api/product/:productId/review
+```
+
+<br>
+
+#### Req
+body( json )
+```javascript
+   reviewData: {
+     reviewScore: Number,
+     reviewContent: String,
+     reviewTags?: Number[],
+   }
+```
+
+query
+```javascript
+{
+ productId: String,
+}
+```
+
+<br>
+
+#### res
+- **Success**
+```javascript
+{
+  message: "상품 리뷰 작성에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "상품 아이디가 없어요."
+}
+```
+
+&ensp; &ensp; **필수 입력 값이 없거나 유효하지 않은 값이 있는 경우 (error code: 422)**
+```javascript
+{
+  message: "유효하지 않은 값이 있어요."
+  error: String[], // 에러가 발생한 값들
+}
+```
+
+&ensp; &ensp; **상품 구매자가 아닌 경우 (error code: 401)**
+```javascript
+{
+  message: "잘못된 요청이에요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"상품 리뷰 작성에 실패하였어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
 
 ### 3-12. 상품 찜
 
