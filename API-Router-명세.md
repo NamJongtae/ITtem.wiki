@@ -1,5 +1,85 @@
 # API Router 명세
 
+## 0. 전체 엔드 포인트
+| 번호  | 기능                           | 메서드 | 엔드포인트                         |
+| ----- | ------------------------------ | ------ | ---------------------------------- |
+| [**1. 유저**](#1-유저)      |
+| [1-1](#1-1-로그인)   | 로그인                         | POST   | /api/auth/signin                   |
+| [1-2](#1-2-kakao-소셜-로그인)   | Kakao 소셜 로그인              | POST   | /api/auth/signin/kakao             |
+| [1-3](#1-3-kakao-계정-데이터-조회)   | Kakao 계정 데이터 조회         | POST   | /api/auth/signin/kakao/user        |
+| [1-4](#1-4-google-소셜-로그인)   | Google 소셜 로그인             | POST   | /api/auth/signin/google            |
+| [1-5](#1-5-google-계정-데이터-조회)   | Google 계정 데이터 조회        | POST   | /api/auth/signin/google/user       |
+| [1-6](#1-6-회원가입)   | 회원가입                       | POST   | /api/auth/signup                   |
+| [1-7](#1-7-이메일-중복-확인)   | 이메일 중복 확인               | POST   | /api/auth/dulication/email         |
+| [1-8](#1-8-닉네임-중복-확인)   | 닉네임 중복 확인               | POST   | /api/auth/dulication/nickname      |
+| [1-9](#1-9-이메일-확인)   | 이메일 확인                    | POST   | /api/auth/checkEmail               |
+| [1-10](#1-10-비밀번호-찾기변경)  | 비밀번호 찾기/변경             | PATCH  | /api/auth/changePassword           |
+| [1-11](#1-11-이메일-인증-메일-전송)  | 이메일 인증 메일 전송          | POST   | /api/auth/sendVerifyEmail          |
+| [1-12](#1-12-이메일-인증)  | 이메일 인증                    | POST   | /api/auth/verfiyEmail              |
+| [1-13](#1-13-유저-인증)  | 유저 인증                      | GET    | /api/auth/user                     |
+| [1-14](#1-14-세션-쿠키-확인)  | 세션 쿠키 확인                 | GET    | /api/auth/session                  |
+| [1-15](#1-15-토큰-삭제)  | 토큰 삭제                      | DELETE | /api/auth/deleteToken              |
+| [1-16](#1-16-로그아웃)  | 로그아웃                       | GET    | /api/auth/signout                  |
+| [**2. 프로필**](#2-프로필)      |
+| [2-1](#2-1-나의-프로필-조회)  | 나의 프로필 조회               | GET    | /api/profile                       |
+| [2-2](#2-2-프로필-수정)  | 프로필 수정                    | PATCH  | /api/profile                       |
+| [2-3](#2-3-프로필-팔로워-목록-조회)  | 프로필 팔로워 목록 조회        | POST   | /api/profile/followers?cursor={cursor}&limit={limit} |
+| [2-4](#2-4-프로필-팔로잉-목록-조회)  | 프로필 팔로잉 목록 조회        | POST   | /api/profile/followings            |
+| [2-5](#2-5-프로필-상품-목록-조회)  | 프로필 상품 목록 조회          | POST   | /api/profile/product?category={category}&limit={limit}&cursor={cursor} |
+| [2-6](#2-6-프로필-찜-목록-조회)  | 프로필 찜 목록 조회            | POST   | /api/profile/wish?cursor={cursor}&limit={limit} |
+| [2-7](#2-7-유저-찜-목록-삭제)  | 유저 찜 목록 삭제              | DELETE | /api/profile/wish                  |
+| [2-8](#2-8-유저-프로필-조회)  | 유저 프로필 조회               | GET    | /api/:uid/profile                  |
+| [2-9](#2-9-유저-팔로우)  | 유저 팔로우                    | POST   | /api/profile/:uid/follow           |
+| [2-10](#2-10-유저-언팔로우)  | 유저 언팔로우                  | POST   | /api/profile/:uid/follow           |
+| [2-11](#2-11-유저-리뷰-목록-조회)  | 유저 리뷰 목록 조회            | GET    | /api/profile/:uid/review           |
+| [**3. 상품**](#3-상품)      |
+| [3-1](#3-1-상품-조회)  | 상품 조회                      | GET   | /api/product                       |
+| [3-2](#3-2-상품-검색)  | 상품 검색                      | GET   | /api/product/search?cursor={cursor}&limit={limit}&category={category}&keyword={keyword}                  |
+| [3-3](#3-3-오늘의-상품-조회)  | 오늘의 상품 조회               | GET   | /api/product/today?cursor={cursor}&limit={limit} |
+| [3-4](#3-4-상품-업로드)  | 상품 업로드                    | POST   | /api/product/upload                |
+| [3-5](#3-5-상품-상세)  | 상품 상세                      | GET   | /api/product/:produId              |
+| [3-6](#3-6-상품-수정)  | 상품 수정                      | PATCH | /api/product/:produId              |
+| [3-7](#3-7-상품-삭제)  | 상품 삭제                      | DELETE | /api/product/:produId              |
+| [3-8](#3-8-상품-구매)  | 상품 구매                      | GET    | /api/product/:productId/purchase   |
+| [3-9](#3-9-상품-신고)  | 상품 신고                      | PATCH  | /api/product/:productId/report     |
+| [3-10](#3-10-상품-리뷰-조회)  | 상품 리뷰 조회                 | GET    | /api/product/:prodcutId/review     |
+| [3-11](#3-11-상품-리뷰-작성)  | 상품 리뷰 작성                 | POST   | /api/product/:productId/review     |
+| [3-12](#3-12-상품-찜)  | 상품 찜                        | PATCH  | /api/product/:productId/wish       |
+| [3-13](#3-13-상품-찜해제)  | 상품 찜해제                    | DELETE | /api/product/:productId/wish       |
+| [3-14](#3-14-상품-조회수-증가)  | 상품 조회수 증가               | PATCH  | /api/product/:productId/view       |
+| [3-15](#3-15-상품-구매-취소)  | 상품 구매 취소                 | PATCH  | /api/product/:productId/purchase/cancel |
+| [3-16](#3-16-상품-구매-취소-철회)  | 상품 구매 취소 철회            | PATCH  | /api/product/:productId/purchase/cancel/withdrawal  |
+| [3-17](#3-17-상품-인수-확인)  | 상품 인수 확인                 | PATCH  | /api/product/:productId/purchase/product-receipt-confirmation  |
+| [3-18](#3-18-상품-반품)  | 상품 반품                      | PATCH  | /api/product/:productId/purchase/return |
+| [3-19](#3-19-상품-반품-철회)  | 상품 반품 철회                  | PATCH   | /api/product/:productId/purchase/return/withdrawal       |
+| [3-20](#3-20-상품-반품-전달-확인)  | 상품 반품 전달 확인            | PATCH   | /api/product/:productId/purchase/return/delivery-confirmation  |
+| [3-21](#3-21-상품-구매-요청-확인)  | 상품 구매 요청 확인            | PATCH   | /api/product/:productId/sales/purchase-request-confirmation     |
+| [3-22](#3-22-상품-구매-요청-거절)  | 상품 구매 요청 거절            | PATCH   | /api/product/:productId/sales/purchase-request-reject  |
+| [3-23](#3-23-상품-전달-확인)  | 상품 전달 확인                 | PATCH   | /api/product/:productId/sales/delivery-confirmation    
+| [3-24](#3-24-상품-취소-요청-확인)  | 상품 취소 요청 확인            | PATCH   | /api/product/:productId/sales/cancel-comfirmation      |
+| [3-25](#3-25-상품-취소-요청-거절)  | 상품 취소 요청 거절            | PATCH   | /api/product/:productId/sales/cancel-reject          |
+| [3-26](#3-26-상품-반품-요청-확인)  | 상품 반품 요청 확인            | PATCH   | /api/product/:productId/sales/return-confirmation     |
+| [3-27](#3-27-상품-반품-요청-거절)  | 상품 반품 요청 거절            | PATCH   | /api/product/:productId/sales/return-reject           |
+| [**4. 거래 정보**](#4-거래-정보)      |
+| [4-1](#4-1-판매-거래-정보-조회)  | 판매 거래 정보 조회            | GET   | /api/sales-trading?cursor={cursor}&limit={limt}&status={status}&search={search} |
+| [4-2](#4-2-구매-거래-정보-조회)  | 구매 거래 정보 조회            | GET   | /api/purchase-trading?cursor={cursor}&limit={limt}&status={status}&search={search}  |
+| [**5. 채팅**](#5-채팅)      |
+| [5-1](#5-1-채팅방-조회)  | 채팅방 조회                    | POST   | /api/chat                          |
+| [5-2](#5-2-채팅방-삭제)  | 채팅방 삭제                    | DELETE | /api/product/:chatRoomId          |
+| [5-3](#5-3-채팅방-입장)  | 채팅방 입장                    | PATCH  | /api/chat/:chatRoomId/enter       |
+| [5-4](#5-4-채팅방-퇴장)  | 채팅방 퇴장                    | PATCH  | /api/chat/:chatRoomId/exit        |
+| [5-5](#5-5-채팅방-나가기)  | 채팅방 나가기                  | PATCH  | /api/product/:chatRoomId/leave    |
+| [5-6](#5-6-채팅방-메세지-전송)  | 채팅방 메세지 전송             | POST   | /api/product/:chatRoomId/message  |
+| [**6. 알림**](#6-알림)      |
+| [6-1](#6-1-알림-메세지-조회)  | 알림 메세지 조회               | GET    | /api/notification                 |
+| [6-2](#6-2-알림-메세지-전체-삭제)  | 알림 메세지 전체 삭제          | DELETE | /api/notification                 |
+| [6-3](#6-3-알림-메세지-전체-읽음)  | 알림 메세지 전체 읽음          | PATCH  | /api/notification                 |
+| [6-4](#6-4-알림-메세지-삭제)  | 알림 메세지 삭제               | DELETE | /api/notification/:messageId      |
+| [6-5](#6-5-알림-메세지-읽음)  | 알림 메세지 읽음               | PATCH  | /api/notification/:messageId      |
+
+
+<br>
+
 ## 1. 유저
 
 ### 1-1. 로그인
@@ -1655,43 +1735,51 @@ query
 
 ### 3-4. 상품 업로드
 
-### 3-5. 상품 수정
+### 3-5. 상품 상세
 
-### 3-6. 상품 구매
+### 3-6. 상품 수정
 
-### 3-7. 상품 리뷰 조회
+### 3-7. 상품 삭제
 
-### 3-7. 상품 리뷰 작성
+### 3-8. 상품 구매
 
-### 3-8. 상품 찜
+### 3-9. 상품 신고
 
-### 3-9 상품 찜해제
+### 3-10. 상품 리뷰 조회
 
-### 3-10. 상품 조회수 증가
+### 3-11. 상품 리뷰 작성
 
-### 3-11. 상품 구매 취소
+### 3-12. 상품 찜
 
-### 3-12. 상품 구매 철회
+### 3-13 상품 찜해제
 
-### 3-13. 상품 인수 확인
+### 3-14. 상품 조회수 증가
 
-### 3-14. 상품 반품
+### 3-15. 상품 구매 취소
 
-### 3-15. 상품 반품 철회
+### 3-16. 상품 구매 취소 철회
 
-### 3-16. 상품 구매 요청 확인
+### 3-17. 상품 인수 확인
 
-### 3-17. 상품 구매 요청 거절
+### 3-18. 상품 반품
 
-### 3-18. 상품 전달 확인
+### 3-19. 상품 반품 철회
 
-### 3-19. 상품 취소 요청 확인
+### 3-20. 반품 상품 전달 확인
 
-### 3-20. 상품 취소 요청 거절
+### 3-21. 상품 구매 요청 확인
 
-### 3-21. 상품 반품 요청 확인
+### 3-22. 상품 구매 요청 거절
 
-### 3-22. 상품 반품 요청 거절
+### 3-23. 상품 전달 확인
+
+### 3-24. 상품 취소 요청 확인
+
+### 3-25. 상품 취소 요청 거절
+
+### 3-26. 상품 반품 요청 확인
+
+### 3-27. 상품 반품 요청 거절
 
 <br>
 
@@ -1727,6 +1815,7 @@ query
 ### 6-4. 알림 메세지 삭제
 
 ### 6-5. 알림 메세지 읽음
+
 
 
 
