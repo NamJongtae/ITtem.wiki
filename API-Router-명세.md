@@ -597,7 +597,7 @@ body( json )
   email: String, 
   password: String, 
   currentPassword: String, 
-  isFindPw: Boolean // 비밀번호 찾기 여부
+  isFindPw?: Boolean // 비밀번호 찾기 여부
 }
 ```
 - isFindPw: 로그인전 비밀번호 찾기에서 비밀번호를 변경하는 것인지 로그인 후 비밀번호를 변경하는 것인지를 구별하는 플래그 역할을 합니다.
@@ -694,13 +694,14 @@ body( json )
 
 - **Fail**
 
-&ensp; &ensp; **인증 횟수 초과시 (error code: 403)**
+&ensp; &ensp; **이메일이 없는 경우 (error code: 422)**
 ```javascript
 {
   ok: false,
-  message: "인증메일 전송, 인증 일일 시도 횟수를 초과하여\n24시간 동안 요청이 제한되요."
+  message: "이메일이 없어요."
 }
 ```
+
 &ensp; &ensp; **인증 횟수 초과시 (error code: 403)**
 ```javascript
 {
@@ -733,7 +734,7 @@ body( json )
 {
   email: String, 
   verifyCode: String, 
-  isFindPw: Boolean, // 비밀번호 찾기 여부 
+  isFindPw?: Boolean, // 비밀번호 찾기 여부 
 }
 ```
 - isFindPw: 비밀번호 찾기 인증 코드와 회원가입 인증 코드 구분을 위한 플래그 역할을 합니다.
@@ -871,6 +872,7 @@ body( json )
 ```
 
 - **Fail**
+
 &ensp; &ensp; **토큰 삭제에 실패한 경우 (error code: 500)**
 ```javascript
 {
@@ -1050,6 +1052,8 @@ body( json )
  message: "프로필 수정에 실패했어요.\n잠시 후 다시 시도해주세요."
 }
 ```
+
+<br>
 
 ### 2-3. 프로필 팔로워 목록 조회
 #### API
@@ -1394,7 +1398,7 @@ query
 
 #### Res
 - **Success**
-```javscript
+```javascript
 {
   profile: {
     nickname: String,
@@ -1416,7 +1420,6 @@ query
   },
   message: "유저 프로필 조회에 성공했어요.",
 }
-
 ```
 
 - **Fail**
@@ -1507,6 +1510,8 @@ query
 }
 ```
 
+<br>
+
 ### 2-10. 유저 언팔로우
 #### API
 ```javascript
@@ -1569,6 +1574,8 @@ query
  message:"유저 언팔로우에 실패했어요.\n잠시 후 다시 시도해주세요."
 }
 ```
+
+<br>
 
 ### 2-11. 유저 리뷰 목록 조회
 #### API
