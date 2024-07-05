@@ -4219,7 +4219,7 @@ query
 
 #### API
 ```javascript
-PATCH /api/product/:productId/sales/r
+PATCH /api/product/:productId/sales/return-reject
 ```
 
 <br>
@@ -4333,7 +4333,125 @@ query
 ## 4. 거래 정보
 ### 4-1. 판매 거래 정보 조회
 
+#### API
+```javascript
+GET /api/trading/sales?cursor={cursor}&limit={limt}&status={status}&search={search}
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+ status: String, 
+ search?: String, 
+ cursor?: String, 
+ limit?: Number,
+}
+```
+
+<br>
+
+#### res
+- **Success**
+```javascript
+{
+  message: "(거래중 or 거래완료 or 취소/반품 or 취소/반품 거절)목록 조회에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **올바르지 않은 status 값인 경우 (error code: 422)**
+```javascript
+{
+  message: "올바르지 않은 status이에요."
+}
+```
+
+&ensp; &ensp; **상품 판매 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "(거래중 or 거래완료 or 취소/반품 or 취소/반품 거절)목록이 없어요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"(거래중 or 거래완료 or 취소/반품 or 취소/반품 거절) 목록 조회에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
+
 ### 4-2. 구매 거래 정보 조회
+
+#### API
+```javascript
+GET /api/trading/purchase?cursor={cursor}&limit={limt}&status={status}&search={search}
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+ status: String, 
+ search?: String, 
+ cursor?: String, 
+ limit?: Number,
+}
+```
+
+<br>
+
+#### res
+- **Success**
+```javascript
+{
+  message: "(거래중 or 거래완료 or 취소/반품 or 취소/반품 거절)목록 조회에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **올바르지 않은 status 값인 경우 (error code: 422)**
+```javascript
+{
+  message: "올바르지 않은 status이에요."
+}
+```
+
+&ensp; &ensp; **상품 구매 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "(거래중 or 거래완료 or 취소/반품 or 취소/반품 거절)목록이 없어요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"(거래중 or 거래완료 or 취소/반품 or 취소/반품 거절) 목록 조회에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
 
 <br>
 
