@@ -71,11 +71,11 @@
 | [4-2](#4-2-구매-거래-정보-조회)  | 구매 거래 정보 조회            | GET   | /api/trading/purchase?cursor={cursor}&limit={limt}&status={status}&search={search}  |
 | [**5. 채팅**](#5-채팅)      |
 | [5-1](#5-1-채팅방-조회)  | 채팅방 조회                    | POST   | /api/chat                          |
-| [5-2](#5-2-채팅방-삭제)  | 채팅방 삭제                    | DELETE | /api/product/:chatRoomId          |
+| [5-2](#5-2-채팅방-삭제)  | 채팅방 삭제                    | DELETE | /api/chat/:chatRoomId          |
 | [5-3](#5-3-채팅방-입장)  | 채팅방 입장                    | PATCH  | /api/chat/:chatRoomId/enter       |
 | [5-4](#5-4-채팅방-퇴장)  | 채팅방 퇴장                    | PATCH  | /api/chat/:chatRoomId/exit        |
-| [5-5](#5-5-채팅방-나가기)  | 채팅방 나가기                  | PATCH  | /api/product/:chatRoomId/leave    |
-| [5-6](#5-6-채팅방-메세지-전송)  | 채팅방 메세지 전송             | POST   | /api/product/:chatRoomId/message  |
+| [5-5](#5-5-채팅방-나가기)  | 채팅방 나가기                  | PATCH  | /api/chat/:chatRoomId/leave    |
+| [5-6](#5-6-채팅방-메세지-전송)  | 채팅방 메세지 전송             | POST   | /api/chat/:chatRoomId/message  |
 | [**6. 알림**](#6-알림)      |
 | [6-1](#6-1-알림-메세지-조회)  | 알림 메세지 조회               | GET    | /api/notification                 |
 | [6-2](#6-2-알림-메세지-전체-삭제)  | 알림 메세지 전체 삭제          | DELETE | /api/notification                 |
