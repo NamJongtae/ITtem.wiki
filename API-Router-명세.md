@@ -2231,10 +2231,10 @@ query
 }
 ```
 
-&ensp; &ensp; **상품 수정 데이터가 없는 경우 (error code: 422)**
+&ensp; &ensp; **상품 수정 정보가 없는 경우 (error code: 422)**
 ```javascript
 {
-  message: "상품 수정 데이터가 없어요."
+  message: "상품 수정 정보가 없어요."
 }
 ```
 
@@ -2665,35 +2665,1668 @@ query
 
 ### 3-12. 상품 찜
 
+#### API
+```javascript
+PATCH /api/product/:productId/wish
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+ productId: String,
+}
+```
+
+<br>
+
+#### res
+- **Success**
+```javascript
+{
+  message: "상품을 찜했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "상품 아이디가 없어요."
+}
+```
+
+&ensp; &ensp; **상품이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+  message: "상품이 존재하지 않아요." 
+}
+```
+
+&ensp; &ensp; **존재하지 않는 유저인 경우 (error code: 404)**
+```javascript
+{
+  message: "유저가 존재하지 않아요." 
+}
+```
+
+&ensp; &ensp; **이미 찜한 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "이미 찜한 상품이에요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"상품 찜에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
+
 ### 3-13 상품 찜해제
 
-### 3-14. 상품 조회수 증가
+#### API
+```javascript
+DELECTE /api/product/:productId/wish
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+ productId: String,
+}
+```
+
+<br>
+
+#### res
+- **Success**
+```javascript
+{
+  message: "상품을 찜 삭제에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "상품 아이디가 없어요."
+}
+```
+
+&ensp; &ensp; **상품이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+  message: "상품이 존재하지 않아요." 
+}
+```
+
+&ensp; &ensp; **존재하지 않는 유저인 경우 (error code: 401)**
+```javascript
+{
+  message: "유저가 존재하지 않아요." 
+}
+```
+
+&ensp; &ensp; **찜한 상품이 아닌 경우 (error code: 409)**
+```javascript
+{
+  message: "찜한 상품이 아니에요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"상품 찜 삭제에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
+
+### 3-14. 상품 조회수 갱신
+
+#### API
+```javascript
+PATCH /api/product/:productId/view
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+ productId: String,
+}
+```
+
+<br>
+
+#### res
+- **Success**
+```javascript
+{
+  message: "상품 조회수 갱신에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "상품 아이디가 없어요."
+}
+```
+
+&ensp; &ensp; **상품이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+  message: "상품이 존재하지 않아요." 
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"상품 조화수 갱신에 실패했어요."
+}
+```
+
+<br>
 
 ### 3-15. 상품 구매 취소
 
+#### API
+```javascript
+PATCH /api/product/:productId/purcahse/cancel
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+ productId: String,
+}
+```
+
+<br>
+
+#### res
+- **Success**
+
+&ensp; &ensp; **판매자가 취소요청을 확인한 경우**
+```javascript
+{
+  message: "상품 구매 취소요청에 성공했어요.",
+}
+```
+
+&ensp; &ensp; **판매자가 취소요청을 확인하지 않은 경우**
+```javascript
+{
+  message: "상품 구매 취소에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **상품 구매자가 아닌 경우 (error code: 401)**
+```javascript
+{
+  message: "잘못된 요청이에요."
+}
+```
+
+&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "상품 아이디가 없어요."
+}
+```
+
+&ensp; &ensp; **취소 사유가 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "취소 사유가 입력되지 않았어요." 
+}
+```
+
+&ensp; &ensp; **상품이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+  message: "상품이 존재하지 않아요." 
+}
+```
+
+&ensp; &ensp; **구매 상품 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "거래중인 구매 상품 정보가 없어요." 
+}
+```
+
+&ensp; &ensp; **이미 취소 요청한 상품인 경우(error code: 409)**
+```javascript
+{
+  message: "이미 취소 요청한 상품이에요." 
+}
+```
+
+&ensp; &ensp; **반품을 요청한 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "반품 요청한 상품이에요." 
+}
+```
+
+&ensp; &ensp; **거래가 완료된 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "거래가 완료된 상품이에요." 
+}
+```
+
+&ensp; &ensp; **판매 상품 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "거래중인 판매 상품 정보가 없어요." 
+}
+```
+
+&ensp; &ensp; **판매자가 이미 전달한 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "판매자가 전달한 상품은 취소할 수 없어요." 
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"상품 구매 취소에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
+
 ### 3-16. 상품 구매 취소 철회
+
+#### API
+```javascript
+PATCH /api/product/:productId/purcahse/cancel/withdrawal
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+ productId: String,
+}
+```
+
+<br>
+
+#### res
+- **Success**
+```javascript
+{
+  message: "상품 구매 취소 철회에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **상품 구매자가 아닌 경우 (error code: 401)**
+```javascript
+{
+  message: "잘못된 요청이에요."
+}
+```
+
+&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "상품 아이디가 없어요."
+}
+```
+
+&ensp; &ensp; **상품이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+  message: "상품이 존재하지 않아요." 
+}
+```
+
+&ensp; &ensp; **구매 상품 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "거래중인 구매 상품 정보가 없어요." 
+}
+```
+
+&ensp; &ensp; **취소 요청한 상품이 아닌 경우 (error code: 409)**
+```javascript
+{
+  message: "취소 요청한 상품이 아니에요." 
+}
+```
+
+&ensp; &ensp; **반품을 요청한 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "반품 요청한 상품이에요." 
+}
+```
+
+&ensp; &ensp; **거래가 완료된 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "거래가 완료된 상품이에요." 
+}
+```
+
+&ensp; &ensp; **판매 상품 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "거래중인 판매 상품 정보가 없어요." 
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"상품 구매 취소 철회에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
 
 ### 3-17. 상품 인수 확인
 
+#### API
+```javascript
+PATCH /api/product/:productId/purcahse/product-receipt-confirmation
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+ productId: String,
+}
+```
+
+<br>
+
+#### res
+- **Success**
+```javascript
+{
+  message: "상품 인수를 확인했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **상품 구매자가 아닌 경우 (error code: 401)**
+```javascript
+{
+  message: "잘못된 요청이에요."
+}
+```
+
+&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "상품 아이디가 없어요."
+}
+```
+
+&ensp; &ensp; **상품이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+  message: "상품이 존재하지 않아요." 
+}
+```
+
+&ensp; &ensp; **구매 상품 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "거래중인 구매 상품 정보가 없어요." 
+}
+```
+
+&ensp; &ensp; **취소 요청한 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "취소 요청한 상품이에요." 
+}
+```
+
+&ensp; &ensp; **반품을 요청한 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "반품 요청한 상품이에요." 
+}
+```
+
+&ensp; &ensp; **거래가 완료된 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "거래가 완료된 상품이에요." 
+}
+```
+
+&ensp; &ensp; **판매 상품 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "거래중인 판매 상품 정보가 없어요." 
+}
+```
+
+&ensp; &ensp; **이미 인수 확인한 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "이미 상품인수을 확인한 상품이에요."
+}
+```
+
+&ensp; &ensp; **인수 확인 단계가 아닌 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "상품 인수단계가 아닌 상품이에요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"상품 인수 확인에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
+
 ### 3-18. 상품 반품
+
+#### API
+```javascript
+PATCH /api/product/:productId/purcahse/return
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+ productId: String,
+}
+```
+
+<br>
+
+#### res
+- **Success**
+```javascript
+{
+  message: "상품 반품 요청에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **상품 구매자가 아닌 경우 (error code: 401)**
+```javascript
+{
+  message: "잘못된 요청이에요."
+}
+```
+
+&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "상품 아이디가 없어요."
+}
+```
+
+&ensp; &ensp; **상품이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+  message: "상품이 존재하지 않아요." 
+}
+```
+
+&ensp; &ensp; **반품이 불가한 상품인 경우 (error code: 404)**
+```javascript
+{
+  message: "반품이 불가한 상품이에요" 
+}
+```
+
+&ensp; &ensp; **구매 상품 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "거래중인 구매 상품 정보가 없어요." 
+}
+```
+
+&ensp; &ensp; **취소 요청한 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "취소 요청한 상품이에요." 
+}
+```
+
+&ensp; &ensp; **이미 반품을 요청한 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "이미 반품 요청한 상품이에요." 
+}
+```
+
+&ensp; &ensp; **거래가 완료된 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "거래가 완료된 상품이에요." 
+}
+```
+
+&ensp; &ensp; **상품 반품이 가능한 단계가 아닌 경우 (error code: 409)**
+```javascript
+{
+  message: "상품 반품은 상품을 전달받은 후 가능해요."
+}
+```
+
+&ensp; &ensp; **판매 상품 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "거래중인 판매 상품 정보가 없어요." 
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"상품 반품 요청에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
 
 ### 3-19. 상품 반품 철회
 
+#### API
+```javascript
+PATCH /api/product/:productId/purcahse/return/withdrawal
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+ productId: String,
+}
+```
+
+<br>
+
+#### res
+- **Success**
+```javascript
+{
+  message: "상품 반품 철회에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **상품 구매자가 아닌 경우 (error code: 401)**
+```javascript
+{
+  message: "잘못된 요청이에요."
+}
+```
+
+&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "상품 아이디가 없어요."
+}
+```
+
+&ensp; &ensp; **상품이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+  message: "상품이 존재하지 않아요." 
+}
+```
+
+&ensp; &ensp; **구매 상품 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "거래중인 구매 상품 정보가 없어요." 
+}
+```
+
+&ensp; &ensp; **취소 요청한 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "취소 요청한 상품이에요." 
+}
+```
+
+&ensp; &ensp; **반품을 요청한 상품이 아닌 경우 (error code: 409)**
+```javascript
+{
+  message: "반품 요청한 상품이 아니에요." 
+}
+```
+
+&ensp; &ensp; **거래가 완료된 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "거래가 완료된 상품이에요." 
+}
+```
+
+&ensp; &ensp; **상품 반품이 철회가 가능한 단계가 아닌 경우 (error code: 409)**
+```javascript
+{
+  message: "반품 철회가 가능한 단계가 아니에요."
+}
+```
+
+&ensp; &ensp; **판매 상품 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "거래중인 판매 상품 정보가 없어요." 
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"상품 반품 요청에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
+
 ### 3-20. 반품 상품 전달 확인
+
+#### API
+```javascript
+PATCH /api/product/:productId/purcahse/return/delivery-confirmation
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+ productId: String,
+}
+```
+
+<br>
+
+#### res
+- **Success**
+```javascript
+{
+  message: "반품 상품 전달 확인에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **상품 구매자가 아닌 경우 (error code: 401)**
+```javascript
+{
+  message: "잘못된 요청이에요."
+}
+```
+
+&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "상품 아이디가 없어요."
+}
+```
+
+&ensp; &ensp; **상품이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+  message: "상품이 존재하지 않아요." 
+}
+```
+
+&ensp; &ensp; **구매 상품 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "거래중인 구매 상품 정보가 없어요." 
+}
+```
+
+&ensp; &ensp; **취소 요청한 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "취소 요청한 상품이에요." 
+}
+```
+
+&ensp; &ensp; **반품을 요청한 상품이 아닌 경우 (error code: 409)**
+```javascript
+{
+  message: "반품 요청한 상품이 아니에요." 
+}
+```
+
+&ensp; &ensp; **거래가 완료된 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "거래가 완료된 상품이에요." 
+}
+```
+
+&ensp; &ensp; **이미 반품 상품 전달을 확인한 경우** (error code: 409)**
+```javascript
+{
+  message: "이미 반품 상품 전달을 확인한 상품이에요."
+}
+```
+
+&ensp; &ensp; **반품 상품 전달 확인 단계가 아닌 경우 (error code: 409)**
+```javascript
+{
+  message: "반품 상품 전달 확인 단계가 아니에요." 
+}
+```
+
+&ensp; &ensp; **판매 상품 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "거래중인 판매 상품 정보가 없어요." 
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"반품 상품 전달 확인에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
 
 ### 3-21. 상품 구매 요청 확인
 
+#### API
+```javascript
+PATCH /api/product/:productId/sales/purchase-request-confirmation
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+ productId: String,
+}
+```
+
+<br>
+
+#### res
+- **Success**
+```javascript
+{
+  message: "상품 구매 요청 확인에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **상품 판매자가 아닌 경우 (error code: 401)**
+```javascript
+{
+  message: "잘못된 요청이에요."
+}
+```
+
+&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "상품 아이디가 없어요."
+}
+```
+
+&ensp; &ensp; **상품이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+  message: "상품이 존재하지 않아요." 
+}
+```
+
+&ensp; &ensp; **구매 상품 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "거래중인 구매 상품 정보가 없어요." 
+}
+```
+
+&ensp; &ensp; **취소 요청한 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "구매자가 취소 요청한 상품이에요." 
+}
+```
+
+&ensp; &ensp; **반품을 요청한 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "구매자가 반품 요청한 상품이에요." 
+}
+```
+
+&ensp; &ensp; **거래가 완료된 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "거래가 완료된 상품이에요." 
+}
+```
+
+&ensp; &ensp; **이미 구매 요청을 확인한 상품인 경우** (error code: 409)**
+```javascript
+{
+  message: "이미 상품 구매 요청을 확인한 상품이에요."
+}
+```
+
+&ensp; &ensp; **상품 구매 요청 확인 단계가 아닌 경우 (error code: 409)**
+```javascript
+{
+  message: "상품 구매요청확인 단계가 아닌 상품이에요." 
+}
+```
+
+&ensp; &ensp; **판매 상품 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "거래중인 판매 상품 정보가 없어요." 
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"상품 구매 요청 확인에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
+
 ### 3-22. 상품 구매 요청 거절
+
+#### API
+```javascript
+PATCH /api/product/:productId/sales/purchase-request-reject
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+ productId: String,
+}
+```
+
+<br>
+
+#### res
+- **Success**
+```javascript
+{
+  message: "상품 구매 요청 거절에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **상품 판매자가 아닌 경우 (error code: 401)**
+```javascript
+{
+  message: "잘못된 요청이에요."
+}
+```
+
+&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "상품 아이디가 없어요."
+}
+```
+
+&ensp; &ensp; **상품이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+  message: "상품이 존재하지 않아요." 
+}
+```
+
+&ensp; &ensp; **상품 구매 요청 거절 사유가 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "구매 요청 거절 사유가 존재하지 않아요." 
+}
+```
+
+&ensp; &ensp; **구매 상품 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "거래중인 구매 상품 정보가 없어요." 
+}
+```
+
+&ensp; &ensp; **취소 요청한 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "구매자가 취소 요청한 상품이에요." 
+}
+```
+
+&ensp; &ensp; **반품을 요청한 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "구매자가 반품 요청한 상품이에요." 
+}
+```
+
+&ensp; &ensp; **거래가 완료된 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "거래가 완료된 상품이에요." 
+}
+```
+
+&ensp; &ensp; **상품 구매 요청 취소 단계가 아닌 경우 (error code: 409)**
+```javascript
+{
+  message: "구매 요청 취소 단계가 아니에요." 
+}
+```
+
+&ensp; &ensp; **판매 상품 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "거래중인 판매 상품 정보가 없어요." 
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"상품 구매 요청 거절에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
 
 ### 3-23. 상품 전달 확인
 
+#### API
+```javascript
+PATCH /api/product/:productId/sales/delivery-confirmation
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+ productId: String,
+}
+```
+
+<br>
+
+#### res
+- **Success**
+```javascript
+{
+  message: "상품 전달 확인에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **상품 판매자가 아닌 경우 (error code: 401)**
+```javascript
+{
+  message: "잘못된 요청이에요."
+}
+```
+
+&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "상품 아이디가 없어요."
+}
+```
+
+&ensp; &ensp; **상품이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+  message: "상품이 존재하지 않아요." 
+}
+```
+
+&ensp; &ensp; **구매 상품 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "거래중인 구매 상품 정보가 없어요." 
+}
+```
+
+&ensp; &ensp; **취소 요청한 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "구매자가 취소 요청한 상품이에요." 
+}
+```
+
+&ensp; &ensp; **반품을 요청한 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "구매자가 반품 요청한 상품이에요." 
+}
+```
+
+&ensp; &ensp; **거래가 완료된 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "거래가 완료된 상품이에요." 
+}
+```
+
+&ensp; &ensp; **이미 전달한 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "이미 전달한 상품이에요." 
+}
+```
+
+&ensp; &ensp; **상품 전달 확인 단계가 아닌 경우 (error code: 409)**
+```javascript
+{
+  message: "상품 전달 확인 단계가 아닌 상품이에요." 
+}
+```
+
+&ensp; &ensp; **판매 상품 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "거래중인 판매 상품 정보가 없어요." 
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"상품 전달 확인에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
+
 ### 3-24. 상품 취소 요청 확인
+
+#### API
+```javascript
+PATCH /api/product/:productId/sales/return-confirmation
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+ productId: String,
+}
+```
+
+<br>
+
+#### res
+- **Success**
+```javascript
+{
+  message: "상품 취소 요청 확인에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **상품 판매자가 아닌 경우 (error code: 401)**
+```javascript
+{
+  message: "잘못된 요청이에요."
+}
+```
+
+&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "상품 아이디가 없어요."
+}
+```
+
+&ensp; &ensp; **상품이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+  message: "상품이 존재하지 않아요." 
+}
+```
+
+&ensp; &ensp; **구매 상품 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "거래중인 구매 상품 정보가 없어요." 
+}
+```
+
+&ensp; &ensp; **취소 요청한 상품이 아닌 경우 (error code: 409)**
+```javascript
+{
+  message: "구매자가 취소 요청한 상품이 아니에요." 
+}
+```
+
+&ensp; &ensp; **반품을 요청한 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "구매자가 반품 요청한 상품이에요." 
+}
+```
+
+&ensp; &ensp; **거래가 완료된 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "거래가 완료된 상품이에요." 
+}
+```
+
+&ensp; &ensp; **상품 취소 확인 단계가 아닌 경우 (error code: 409)**
+```javascript
+{
+  message: "상품 취소 확인 단계가 아닌 상품이에요." 
+}
+```
+
+&ensp; &ensp; **판매 상품 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "거래중인 판매 상품 정보가 없어요." 
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"상품 취소 요청 확인에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
 
 ### 3-25. 상품 취소 요청 거절
 
+#### API
+```javascript
+PATCH /api/product/:productId/sales/cancel-reject
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+ productId: String,
+}
+```
+
+<br>
+
+#### res
+- **Success**
+```javascript
+{
+  message: "상품 취소 요청 거절에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **상품 판매자가 아닌 경우 (error code: 401)**
+```javascript
+{
+  message: "잘못된 요청이에요."
+}
+```
+
+&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "상품 아이디가 없어요."
+}
+```
+
+&ensp; &ensp; **상품이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+  message: "상품이 존재하지 않아요." 
+}
+```
+
+&ensp; &ensp; **구매 상품 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "거래중인 구매 상품 정보가 없어요." 
+}
+```
+
+&ensp; &ensp; **취소 요청한 상품이 아닌 경우 (error code: 409)**
+```javascript
+{
+  message: "구매자가 취소 요청한 상품이 아니에요." 
+}
+```
+
+&ensp; &ensp; **반품을 요청한 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "구매자가 반품 요청한 상품이에요." 
+}
+```
+
+&ensp; &ensp; **거래가 완료된 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "거래가 완료된 상품이에요." 
+}
+```
+
+&ensp; &ensp; **상품 취소 거절 단계가 아닌 경우 (error code: 409)**
+```javascript
+{
+  message: "상품 취소 거절 단계가 아닌 상품이에요." 
+}
+```
+
+&ensp; &ensp; **판매 상품 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "거래중인 판매 상품 정보가 없어요." 
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"상품 취소 요청 거절에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
+
 ### 3-26. 상품 반품 요청 확인
 
+#### API
+```javascript
+PATCH /api/product/:productId/sales/return-confirmation
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+ productId: String,
+}
+```
+
+<br>
+
+#### res
+- **Success**
+```javascript
+{
+  message: "상품 반품 요청 확인에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **상품 판매자가 아닌 경우 (error code: 401)**
+```javascript
+{
+  message: "잘못된 요청이에요."
+}
+```
+
+&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "상품 아이디가 없어요."
+}
+```
+
+&ensp; &ensp; **상품이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+  message: "상품이 존재하지 않아요." 
+}
+```
+
+&ensp; &ensp; **구매 상품 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "거래중인 구매 상품 정보가 없어요." 
+}
+```
+
+&ensp; &ensp; **취소 요청한 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "구매자가 취소 요청한 상품이에요." 
+}
+```
+
+&ensp; &ensp; **반품을 요청한 상품이 아닌 경우 (error code: 409)**
+```javascript
+{
+  message: "구매자가 반품 요청한 상품이 아니에요." 
+}
+```
+
+&ensp; &ensp; **거래가 완료된 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "거래가 완료된 상품이에요." 
+}
+```
+
+&ensp; &ensp; **이미 반품 요청을 확인한 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "이미 반품 요청이 확인된 상품이에요." 
+}
+```
+
+&ensp; &ensp; **상품 반품 요청 확인 단계가 아닌 경우 (error code: 409)**
+```javascript
+{
+  message: "상품 반품 요청 확인 단계가 아니에요." 
+}
+```
+
+&ensp; &ensp; **판매 상품 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "거래중인 판매 상품 정보가 없어요." 
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"상품 반품 요청 확인에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
+
 ### 3-27. 상품 반품 요청 거절
+
+#### API
+```javascript
+PATCH /api/product/:productId/sales/r
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+ productId: String,
+}
+```
+
+<br>
+
+#### res
+- **Success**
+```javascript
+{
+  message: "상품 반품 요청 거절에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **상품 판매자가 아닌 경우 (error code: 401)**
+```javascript
+{
+  message: "잘못된 요청이에요."
+}
+```
+
+&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "상품 아이디가 없어요."
+}
+```
+
+&ensp; &ensp; **상품이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+  message: "상품이 존재하지 않아요." 
+}
+```
+
+&ensp; &ensp; **상품 반품 거절 사유가 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "상품 반품 거절 사유가 존재하지 않아요."
+}
+```
+
+&ensp; &ensp; **구매 상품 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "거래중인 구매 상품 정보가 없어요." 
+}
+```
+
+&ensp; &ensp; **취소 요청한 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "구매자가 취소 요청한 상품이에요." 
+}
+```
+
+&ensp; &ensp; **반품을 요청한 상품이 아닌 경우 (error code: 409)**
+```javascript
+{
+  message: "구매자가 반품 요청한 상품이 아니에요." 
+}
+```
+
+&ensp; &ensp; **거래가 완료된 상품인 경우 (error code: 409)**
+```javascript
+{
+  message: "거래가 완료된 상품이에요." 
+}
+```
+
+&ensp; &ensp; **반품 거절 단계가 아닌 경우 (error code: 409)**
+```javascript
+{
+  message: "반품 상품 확인 후 반품 거절이 가능해요." 
+}
+```
+
+&ensp; &ensp; **판매 상품 거래 정보가 없는 경우 (error code: 404)**
+```javascript
+{
+  message: "거래중인 판매 상품 정보가 없어요." 
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+ message:"상품 반품 요청 거절에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
 
 <br>
 
