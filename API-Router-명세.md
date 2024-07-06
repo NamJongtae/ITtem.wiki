@@ -4526,7 +4526,74 @@ body( json )
 
 <br>
 
-### 5-2. 채팅방 입장
+### 5-2. 채팅방 삭제
+
+#### API
+```javascript
+DELETE /api/chat/:chatRoomId
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+  chatRoomId: String,
+}
+```
+
+<br>
+
+#### Res
+- **Success**
+
+```javascript
+{
+  message: "채팅방 삭제에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **채팅방 ID가 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "채팅방 ID가 없어요." 
+}
+```
+
+&ensp; &ensp; **채팅방이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+  message: "존재하지 않는 채팅방이에요."
+}
+```
+
+&ensp; &ensp; **채팅방 인원이 존재하는 경우 (error code: 409)**
+```javascript
+{
+  message: "채팅방 참여 인원이 있어 채팅방을 삭제할 수 없어요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+  message: "채팅방 삭제에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
+
+### 5-3. 채팅방 입장
 
 #### API
 ```javascript
@@ -4593,7 +4660,7 @@ query
 
 <br>
 
-### 5-3. 채팅방 퇴장
+### 5-4. 채팅방 퇴장
 
 #### API
 ```javascript
@@ -4660,7 +4727,7 @@ query
 
 <br>
 
-### 5-4. 채팅방 나가기
+### 5-5. 채팅방 나가기
 
 #### API
 ```javascript
@@ -4722,73 +4789,6 @@ query
 ```javascript
 {
   message: "채팅방 나가기에 실패했어요.\n잠시 후 다시 시도해주세요."
-}
-```
-
-<br>
-
-### 5-5. 채팅방 삭제
-
-#### API
-```javascript
-DELETE /api/chat/:chatRoomId
-```
-
-<br>
-
-#### Req
-query
-```javascript
-{
-  chatRoomId: String,
-}
-```
-
-<br>
-
-#### Res
-- **Success**
-
-```javascript
-{
-  message: "채팅방 삭제에 성공했어요.",
-}
-```
-
-- **Fail**
-
-&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
-```javascript
-{
-  message: "만료된 토큰이에요."
-}
-```
-
-&ensp; &ensp; **채팅방 ID가 없는 경우 (error code: 422)**
-```javascript
-{
-  message: "채팅방 ID가 없어요." 
-}
-```
-
-&ensp; &ensp; **채팅방이 존재하지 않는 경우 (error code: 404)**
-```javascript
-{
-  message: "존재하지 않는 채팅방이에요."
-}
-```
-
-&ensp; &ensp; **채팅방 인원이 존재하는 경우 (error code: 409)**
-```javascript
-{
-  message: "채팅방 참여 인원이 있어 채팅방을 삭제할 수 없어요."
-}
-```
-
-&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
-```javascript
-{
-  message: "채팅방 삭제에 실패했어요.\n잠시 후 다시 시도해주세요."
 }
 ```
 
