@@ -72,7 +72,7 @@
 | [**5. 채팅**](#5-채팅)      |
 | [5-1](#5-1-채팅방-조회)  | 채팅방 조회                    | POST   | /api/chat                          |
 | [5-2](#5-2-채팅방-삭제)  | 채팅방 삭제                    | DELETE | /api/chat/:chatRoomId          |
-| [5-3](#5-3-채팅방-입장)  | 채팅방 입장                    | PATCH  | /api/chat/:chatRoomId/enter       |
+| [5-3](#5-3-채팅방-입장)  | 채팅방 입장                    | PATCH  | /api/chat/:chatRoomId/join       |
 | [5-4](#5-4-채팅방-퇴장)  | 채팅방 퇴장                    | PATCH  | /api/chat/:chatRoomId/exit        |
 | [5-5](#5-5-채팅방-나가기)  | 채팅방 나가기                  | PATCH  | /api/chat/:chatRoomId/leave    |
 | [5-6](#5-6-채팅방-메세지-전송)  | 채팅방 메세지 전송             | POST   | /api/chat/:chatRoomId/message  |
@@ -159,7 +159,7 @@ body( json )
 &ensp; &ensp; **중복 로그인인 경우  (error code: 409)**
 ```javascript
 {
-  message: "제대로 로그아웃 하지 않았거나\n이미 로그인 중인 아이디입니다."
+  message: "제대로 로그아웃 하지 않았거나\n이미 로그인 중인 ID 입니다."
 }
 ```
 
@@ -248,7 +248,7 @@ body( json )
 &ensp; &ensp; **중복 로그인인 경우  (error code: 409)**
 ```javascript
 {
-  message: "제대로 로그아웃 하지 않았거나\n이미 로그인 중인 아이디입니다."
+  message: "제대로 로그아웃 하지 않았거나\n이미 로그인 중인 ID 입니다."
 }
 ```
 
@@ -397,7 +397,7 @@ body( json )
 &ensp; &ensp; **중복 로그인인 경우  (error code: 409)**
 ```javascript
 {
-  message: "제대로 로그아웃 하지 않았거나\n이미 로그인 중인 아이디입니다."
+  message: "제대로 로그아웃 하지 않았거나\n이미 로그인 중인 ID 입니다."
 }
 ```
 
@@ -1222,7 +1222,7 @@ query
 &ensp; &ensp; **팔로우한 유저 ID 목록이 없는 경우 (error code: 422)**
 ```javascript
 {
- message: "팔로워 유저 아이디 목록이 존재하지 않아요."
+ message: "팔로워 유저 ID 목록이 존재하지 않아요."
 }
 ```
 
@@ -1290,7 +1290,7 @@ query
 &ensp; &ensp; **팔로잉 유저 ID 목록이 없는 경우 (error code: 422)**
 ```javascript
 {
- message: "팔로잉 유저 아이디 목록이 존재하지 않아요."
+ message: "팔로잉 유저 ID 목록이 존재하지 않아요."
 }
 ```
 
@@ -1364,7 +1364,7 @@ query
 &ensp; &ensp; **상품 ID 목록이 없는 경우 (error code: 422)**
 ```javascript
 {
- message: "유저 상품 아이디 목록이 없어요."
+ message: "유저 상품 ID 목록이 없어요."
 }
 ```
 
@@ -1492,7 +1492,7 @@ body( json )
 &ensp; &ensp; **찜 목록 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
- message: "삭제할 찜 목록 아이디가 없어요."
+ message: "삭제할 찜 목록 ID가 없어요."
 }
 ```
 
@@ -1561,7 +1561,7 @@ query
 &ensp; &ensp; **유저 ID가 없는 경우 (error code: 500)**
 ```javascript
 {
- message: "유저 아이디가 없어요."
+ message: "유저 ID가 없어요."
 }
 ```
 
@@ -1619,7 +1619,7 @@ query
 &ensp; &ensp; **유저 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
- message:"팔로우할 유저 아이디가 없어요."
+ message:"팔로우할 유저 ID가 없어요."
 }
 ```
 
@@ -1691,7 +1691,7 @@ query
 &ensp; &ensp; **유저 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
- message:"언팔로우할 유저 아이디가 없어요."
+ message:"언팔로우할 유저 ID가 없어요."
 }
 ```
 
@@ -1769,7 +1769,7 @@ query
 &ensp; &ensp; **유저 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
- message:"유저 아이디가 없어요."
+ message:"유저 ID가 없어요."
 }
 ```
 
@@ -2119,7 +2119,7 @@ query
 &ensp; &ensp; **상품 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
-  message: "상품 아이디가 없어요.",
+  message: "상품 ID가 없어요.",
 }
 ```
 
@@ -2227,7 +2227,7 @@ query
 &ensp; &ensp; **상품 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
-  message: "상품 아이디가 없어요."
+  message: "상품 ID가 없어요."
 }
 ```
 
@@ -2303,10 +2303,10 @@ query
 }
 ```
 
-&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+&ensp; &ensp; **상품 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
-  message: "상품 아이디가 없어요."
+  message: "상품 ID가 없어요."
 }
 ```
 
@@ -2365,7 +2365,7 @@ query
 
 <br>
 
-#### res
+#### Res
 - **Success**
 ```javascript
 {
@@ -2382,10 +2382,10 @@ query
 }
 ```
 
-&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+&ensp; &ensp; **상품 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
-  message: "상품 아이디가 없어요."
+  message: "상품 ID가 없어요."
 }
 ```
 
@@ -2452,7 +2452,7 @@ query
 
 <br>
 
-#### res
+#### Res
 - **Success**
 ```javascript
 {
@@ -2476,10 +2476,10 @@ query
 }
 ```
 
-&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+&ensp; &ensp; **상품 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
-  message: "상품 아이디가 없어요."
+  message: "상품 ID가 없어요."
 }
 ```
 
@@ -2539,7 +2539,7 @@ query
 
 <br>
 
-#### res
+#### Res
 - **Success**
 ```javascript
 {
@@ -2565,10 +2565,10 @@ query
 }
 ```
 
-&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+&ensp; &ensp; **상품 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
-  message: "상품 아이디가 없어요."
+  message: "상품 ID가 없어요."
 }
 ```
 
@@ -2615,7 +2615,7 @@ query
 
 <br>
 
-#### res
+#### Res
 - **Success**
 ```javascript
 {
@@ -2632,10 +2632,10 @@ query
 }
 ```
 
-&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+&ensp; &ensp; **상품 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
-  message: "상품 아이디가 없어요."
+  message: "상품 ID가 없어요."
 }
 ```
 
@@ -2682,7 +2682,7 @@ query
 
 <br>
 
-#### res
+#### Res
 - **Success**
 ```javascript
 {
@@ -2699,10 +2699,10 @@ query
 }
 ```
 
-&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+&ensp; &ensp; **상품 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
-  message: "상품 아이디가 없어요."
+  message: "상품 ID가 없어요."
 }
 ```
 
@@ -2755,7 +2755,7 @@ query
 
 <br>
 
-#### res
+#### Res
 - **Success**
 ```javascript
 {
@@ -2772,10 +2772,10 @@ query
 }
 ```
 
-&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+&ensp; &ensp; **상품 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
-  message: "상품 아이디가 없어요."
+  message: "상품 ID가 없어요."
 }
 ```
 
@@ -2828,7 +2828,7 @@ query
 
 <br>
 
-#### res
+#### Res
 - **Success**
 ```javascript
 {
@@ -2838,10 +2838,10 @@ query
 
 - **Fail**
 
-&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+&ensp; &ensp; **상품 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
-  message: "상품 아이디가 없어요."
+  message: "상품 ID가 없어요."
 }
 ```
 
@@ -2880,7 +2880,7 @@ query
 
 <br>
 
-#### res
+#### Res
 - **Success**
 
 &ensp; &ensp; **판매자가 취소요청을 확인한 경우**
@@ -2913,10 +2913,10 @@ query
 }
 ```
 
-&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+&ensp; &ensp; **상품 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
-  message: "상품 아이디가 없어요."
+  message: "상품 ID가 없어요."
 }
 ```
 
@@ -3004,7 +3004,7 @@ query
 
 <br>
 
-#### res
+#### Res
 - **Success**
 ```javascript
 {
@@ -3028,10 +3028,10 @@ query
 }
 ```
 
-&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+&ensp; &ensp; **상품 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
-  message: "상품 아이디가 없어요."
+  message: "상품 ID가 없어요."
 }
 ```
 
@@ -3105,7 +3105,7 @@ query
 
 <br>
 
-#### res
+#### Res
 - **Success**
 ```javascript
 {
@@ -3129,10 +3129,10 @@ query
 }
 ```
 
-&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+&ensp; &ensp; **상품 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
-  message: "상품 아이디가 없어요."
+  message: "상품 ID가 없어요."
 }
 ```
 
@@ -3220,7 +3220,7 @@ query
 
 <br>
 
-#### res
+#### Res
 - **Success**
 ```javascript
 {
@@ -3244,10 +3244,10 @@ query
 }
 ```
 
-&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+&ensp; &ensp; **상품 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
-  message: "상품 아이디가 없어요."
+  message: "상품 ID가 없어요."
 }
 ```
 
@@ -3335,7 +3335,7 @@ query
 
 <br>
 
-#### res
+#### Res
 - **Success**
 ```javascript
 {
@@ -3359,10 +3359,10 @@ query
 }
 ```
 
-&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+&ensp; &ensp; **상품 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
-  message: "상품 아이디가 없어요."
+  message: "상품 ID가 없어요."
 }
 ```
 
@@ -3443,7 +3443,7 @@ query
 
 <br>
 
-#### res
+#### Res
 - **Success**
 ```javascript
 {
@@ -3467,10 +3467,10 @@ query
 }
 ```
 
-&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+&ensp; &ensp; **상품 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
-  message: "상품 아이디가 없어요."
+  message: "상품 ID가 없어요."
 }
 ```
 
@@ -3558,7 +3558,7 @@ query
 
 <br>
 
-#### res
+#### Res
 - **Success**
 ```javascript
 {
@@ -3582,10 +3582,10 @@ query
 }
 ```
 
-&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+&ensp; &ensp; **상품 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
-  message: "상품 아이디가 없어요."
+  message: "상품 ID가 없어요."
 }
 ```
 
@@ -3673,7 +3673,7 @@ query
 
 <br>
 
-#### res
+#### Res
 - **Success**
 ```javascript
 {
@@ -3697,10 +3697,10 @@ query
 }
 ```
 
-&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+&ensp; &ensp; **상품 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
-  message: "상품 아이디가 없어요."
+  message: "상품 ID가 없어요."
 }
 ```
 
@@ -3788,7 +3788,7 @@ query
 
 <br>
 
-#### res
+#### Res
 - **Success**
 ```javascript
 {
@@ -3812,10 +3812,10 @@ query
 }
 ```
 
-&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+&ensp; &ensp; **상품 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
-  message: "상품 아이디가 없어요."
+  message: "상품 ID가 없어요."
 }
 ```
 
@@ -3903,7 +3903,7 @@ query
 
 <br>
 
-#### res
+#### Res
 - **Success**
 ```javascript
 {
@@ -3927,10 +3927,10 @@ query
 }
 ```
 
-&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+&ensp; &ensp; **상품 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
-  message: "상품 아이디가 없어요."
+  message: "상품 ID가 없어요."
 }
 ```
 
@@ -4011,7 +4011,7 @@ query
 
 <br>
 
-#### res
+#### Res
 - **Success**
 ```javascript
 {
@@ -4035,10 +4035,10 @@ query
 }
 ```
 
-&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+&ensp; &ensp; **상품 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
-  message: "상품 아이디가 없어요."
+  message: "상품 ID가 없어요."
 }
 ```
 
@@ -4119,7 +4119,7 @@ query
 
 <br>
 
-#### res
+#### Res
 - **Success**
 ```javascript
 {
@@ -4143,10 +4143,10 @@ query
 }
 ```
 
-&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+&ensp; &ensp; **상품 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
-  message: "상품 아이디가 없어요."
+  message: "상품 ID가 없어요."
 }
 ```
 
@@ -4234,7 +4234,7 @@ query
 
 <br>
 
-#### res
+#### Res
 - **Success**
 ```javascript
 {
@@ -4258,10 +4258,10 @@ query
 }
 ```
 
-&ensp; &ensp; **상품 아이디 없는 경우 (error code: 422)**
+&ensp; &ensp; **상품 ID가 없는 경우 (error code: 422)**
 ```javascript
 {
-  message: "상품 아이디가 없어요."
+  message: "상품 ID가 없어요."
 }
 ```
 
@@ -4353,7 +4353,7 @@ query
 
 <br>
 
-#### res
+#### Res
 - **Success**
 ```javascript
 {
@@ -4415,7 +4415,7 @@ query
 
 <br>
 
-#### res
+#### Res
 - **Success**
 ```javascript
 {
@@ -4457,29 +4457,666 @@ query
 
 ## 5. 채팅
 ### 5-1. 채팅방 조회
+#### API
+```javascript
+POST /api/chat
+```
+
+<br>
+
+#### Req
+body( json )
+```javascript
+{
+  productId: String,
+  userId: String,
+}
+```
+
+<br>
+
+#### Res
+- **Success**
+
+**채팅방이 이미 존재하는 경우**
+```javascript
+{
+  message: "채팅방 조회에 성공했어요.",
+  chatRoomId: String, 
+}
+```
+
+**채팅방이 존재하지 않는 경우**
+```javascript
+{
+  message: "채팅방 생성 및 조회에 성공했어요.",
+  chatRoomId: String, 
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **상품 ID가 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "상품 ID가 없어요." 
+}
+```
+
+&ensp; &ensp; **유저 ID가 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "유저 ID가 없어요." 
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+  message: "채팅방 생성/조회에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
 
 ### 5-2. 채팅방 입장
 
+#### API
+```javascript
+PATCH /api/chat/:chatRoomId/join
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+  chatRoomId: String,
+}
+```
+
+<br>
+
+#### Res
+- **Success**
+
+```javascript
+{
+  message: "채팅방 입장에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **채팅방 ID가 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "채팅방 ID가 없어요." 
+}
+```
+
+&ensp; &ensp; **채팅방이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+  message: "존재하지 않는 채팅방이에요."
+}
+```
+
+&ensp; &ensp; **채팅방 권한이 없는 유저인 경우 (error code: 403)**
+```javascript
+{
+  message: "잘못된 접근이에요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+  message: "채팅방 입장에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
+
 ### 5-3. 채팅방 퇴장
+
+#### API
+```javascript
+PATCH /api/chat/:chatRoomId/exit
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+  chatRoomId: String,
+}
+```
+
+<br>
+
+#### Res
+- **Success**
+
+```javascript
+{
+  message: "채팅방 퇴장에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **채팅방 ID가 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "채팅방 ID가 없어요." 
+}
+```
+
+&ensp; &ensp; **채팅방이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+  message: "존재하지 않는 채팅방이에요."
+}
+```
+
+&ensp; &ensp; **채팅방 권한이 없는 유저인 경우 (error code: 403)**
+```javascript
+{
+  message: "잘못된 접근이에요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+  message: "채팅방 퇴장에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
 
 ### 5-4. 채팅방 나가기
 
+#### API
+```javascript
+PATCH /api/chat/:chatRoomId/leave
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+  chatRoomId: String,
+}
+```
+
+<br>
+
+#### Res
+- **Success**
+
+```javascript
+{
+  message: "채팅방 나가기에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **채팅방 ID가 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "채팅방 ID가 없어요." 
+}
+```
+
+&ensp; &ensp; **채팅방이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+  message: "존재하지 않는 채팅방이에요."
+}
+```
+
+&ensp; &ensp; **채팅방 권한이 없는 유저인 경우 (error code: 403)**
+```javascript
+{
+  message: "잘못된 접근이에요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+  message: "채팅방 나가기에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
+
 ### 5-5. 채팅방 삭제
 
+#### API
+```javascript
+DELETE /api/chat/:chatRoomId
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+  chatRoomId: String,
+}
+```
+
+<br>
+
+#### Res
+- **Success**
+
+```javascript
+{
+  message: "채팅방 삭제에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **채팅방 ID가 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "채팅방 ID가 없어요." 
+}
+```
+
+&ensp; &ensp; **채팅방이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+  message: "존재하지 않는 채팅방이에요."
+}
+```
+
+&ensp; &ensp; **채팅방 인원이 존재하는 경우 (error code: 409)**
+```javascript
+{
+  message: "채팅방 참여 인원이 있어 채팅방을 삭제할 수 없어요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+  message: "채팅방 삭제에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
+
 ### 5-6. 채팅방 메세지 전송
+
+#### API
+```javascript
+POST /api/chat/:chatRoomId/message
+```
+
+<br>
+
+#### Req
+query
+```javascript
+{
+  chatRoomId: String,
+}
+```
+
+<br>
+
+#### Res
+- **Success**
+
+```javascript
+{
+  message: "메세지 전송에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **채팅방 ID가 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "채팅방 ID가 없어요." 
+}
+```
+
+&ensp; &ensp; **채팅 메세지가 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "전송할 메세지가 없어요." 
+}
+```
+
+&ensp; &ensp; **채팅방이 존재하지 않는 경우 (error code: 404)**
+```javascript
+{
+  message: "존재하지 않는 채팅방이에요."
+}
+```
+
+&ensp; &ensp; **채팅방 권한이 없는 유저인 경우 (error code: 403)**
+```javascript
+{
+  message: "잘못된 접근이에요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+  message: "메세지 전송에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
 
 <br>
 
 ## 6. 알림 메세지
 ### 6-1. 알림 메세지 조회
 
+#### API
+```javascript
+GET /api/notification
+```
+
+<br>
+
+#### Res
+- **Success**
+
+```javascript
+{
+  message: "알림 메세지 조회에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **접근 권한이 없는 유저인 경우 (error code: 403)**
+```javascript
+{
+  message: "잘못된 접근이에요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+  message: "알림 메세지 조회에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
+
 ### 6-2. 알림 메세지 전체 삭제
+
+#### API
+```javascript
+DELETE /api/notification
+```
+
+<br>
+
+#### Res
+body( json )
+```javascript
+{
+  endKey: String, // 페이지네이션 범위 키
+}
+```
+
+<br>
+
+#### Res
+- **Success**
+
+```javascript
+{
+  message: "알림 메세지 삭제에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **endKey가 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "삭제 처리할 범위 키가 없어요."
+}
+```
+
+&ensp; &ensp; **접근 권한이 없는 유저인 경우 (error code: 403)**
+```javascript
+{
+  message: "잘못된 접근이에요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+  message: "알림 메세지 삭제에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
 
 ### 6-3. 알림 메세지 전체 읽음
 
+#### API
+```javascript
+DELETE /api/notification
+```
+
+<br>
+
+#### Res
+body( json )
+```javascript
+{
+  endKey: String, // 페이지네이션 범위 키
+}
+```
+
+<br>
+
+#### Res
+- **Success**
+
+```javascript
+{
+  message: "알림 메세지 삭제에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **endKey가 없는 경우 (error code: 422)**
+```javascript
+{
+  message: "읽음 처리할 범위 키가 없어요."
+}
+```
+
+&ensp; &ensp; **접근 권한이 없는 유저인 경우 (error code: 403)**
+```javascript
+{
+  message: "잘못된 접근이에요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+  message: "알림 메세지 읽음 처리에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
+
 ### 6-4. 알림 메세지 삭제
 
+#### API
+```javascript
+DELETE /api/notification/:messageId
+```
+
+<br>
+
+#### Res
+- **Success**
+
+```javascript
+{
+  message: "알림 메세지 삭제에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **접근 권한이 없는 유저인 경우 (error code: 403)**
+```javascript
+{
+  message: "잘못된 접근이에요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+  message: "알림 메세지 삭제에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
+
 ### 6-5. 알림 메세지 읽음
+
+#### API
+```javascript
+PATCH /api/notification/:messageId
+```
+
+<br>
+
+#### Res
+- **Success**
+
+```javascript
+{
+  message: "알림 메세지 읽음 처리에 성공했어요.",
+}
+```
+
+- **Fail**
+
+&ensp; &ensp; **토큰이 만료된 경우 (error code: 401)**
+```javascript
+{
+  message: "만료된 토큰이에요."
+}
+```
+
+&ensp; &ensp; **접근 권한이 없는 유저인 경우 (error code: 403)**
+```javascript
+{
+  message: "잘못된 접근이에요."
+}
+```
+
+&ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
+```javascript
+{
+  message: "알림 메세지 읽음 처리에 실패했어요.\n잠시 후 다시 시도해주세요."
+}
+```
+
+<br>
 
 
 
