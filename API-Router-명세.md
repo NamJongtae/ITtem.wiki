@@ -1226,13 +1226,6 @@ query
 }
 ```
 
-&ensp; &ensp; **유저 팔로워 목록이 없는 경우 (error code: 404)**
-```javascript
-{
- message: "팔로워 목록이 존재하지 않아요."
-}
-```
-
 &ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
 ```javascript
 {
@@ -1291,13 +1284,6 @@ query
 ```javascript
 {
  message: "팔로잉 유저 ID 목록이 존재하지 않아요."
-}
-```
-
-&ensp; &ensp; **유저 팔로잉 목록이 없는 경우 (error code: 404)**
-```javascript
-{
- message: "팔로잉 목록이 존재하지 않아요."
 }
 ```
 
@@ -1368,13 +1354,6 @@ query
 }
 ```
 
-&ensp; &ensp; **유저 상품 목록이 없는 경우 (error code: 404)**
-```javascript
-{
- message: "유저 상품 목록이 존재하지 않아요."
-}
-```
-
 &ensp; &ensp; **기타 에러 발생 시 (error code: 500)**
 ```javascript
 {
@@ -1436,13 +1415,6 @@ query
 ```javascript
 {
  message: "찜 목록 ID가 필요합니다."
-}
-```
-
-&ensp; &ensp; **찜 목록이 없을 시 (error code: 404)**
-```javascript
-{
- message: "찜 목록이 없어요."
 }
 ```
 
@@ -1562,13 +1534,6 @@ query
 ```javascript
 {
  message: "유저 ID가 없어요."
-}
-```
-
-&ensp; &ensp; **존재하지 않는 유저인 경우 (error code: 404)**
-```javascript
-{
- message: "유저가 존재하지 않아요."
 }
 ```
 
@@ -1777,13 +1742,6 @@ query
 ```javascript
 {
  message:"유저가 존재하지 않아요."
-}
-```
-
-&ensp; &ensp; **리뷰 목록이 없는 경우 (error code: 404)**
-```javascript
-{
- message:"리뷰 목록이 없어요."
 }
 ```
 
@@ -2569,13 +2527,6 @@ query
 ```javascript
 {
   message: "상품 ID가 없어요."
-}
-```
-
-&ensp; &ensp; **리뷰가 존재하지 않는 경우 (error code: 404)**
-```javascript
-{
-  message: "상품 리뷰가 없어요."
 }
 ```
 
