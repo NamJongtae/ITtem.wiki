@@ -17,14 +17,14 @@
 | [1-6](#1-6-회원가입)   | 회원가입                       | POST   | /api/auth/signup                   |
 | [1-7](#1-7-이메일-중복-확인)   | 이메일 중복 확인               | POST   | /api/auth/dulication/email         |
 | [1-8](#1-8-닉네임-중복-확인)   | 닉네임 중복 확인               | POST   | /api/auth/dulication/nickname      |
-| [1-9](#1-9-이메일-확인)   | 이메일 확인                    | POST   | /api/auth/checkEmail               |
-| [1-10](#1-10-비밀번호-찾기변경)  | 비밀번호 찾기/변경             | PATCH  | /api/auth/changePassword           |
-| [1-11](#1-11-이메일-인증-메일-전송)  | 이메일 인증 메일 전송          | POST   | /api/auth/sendVerifyEmail          |
-| [1-12](#1-12-이메일-인증)  | 이메일 인증                    | POST   | /api/auth/verfiyEmail              |
+| [1-9](#1-9-이메일-확인)   | 이메일 확인                    | POST   | /api/auth/check-email               |
+| [1-10](#1-10-비밀번호-찾기변경)  | 비밀번호 찾기/변경             | PATCH  | /api/auth/change-password           |
+| [1-11](#1-11-이메일-인증-메일-전송)  | 이메일 인증 메일 전송          | POST   | /api/auth/send-verify-email          |
+| [1-12](#1-12-이메일-인증)  | 이메일 인증                    | POST   | /api/auth/verify-email              |
 | [1-13](#1-13-유저-인증)  | 유저 인증                      | GET    | /api/auth/user                     |
 | [1-14](#1-14-세션-쿠키-확인)  | 세션 쿠키 확인                 | GET    | /api/auth/session                  |
-| [1-15](#1-15-토큰-재발급) | 토근 재발급 | POST | /api/auth/refreshToken |
-| [1-16](#1-16-토큰-삭제)  | 토큰 삭제                      | DELETE | /api/auth/deleteToken              |
+| [1-15](#1-15-토큰-재발급) | 토근 재발급 | POST | /api/auth/refresh-token |
+| [1-16](#1-16-토큰-삭제)  | 토큰 삭제                      | DELETE | /api/auth/delete-token              |
 | [1-17](#1-17-로그아웃)  | 로그아웃                       | GET    | /api/auth/signout                  |
 | [**2. 프로필**](#2-프로필)      |
 | [2-1](#2-1-나의-프로필-조회)  | 나의 프로필 조회               | GET    | /api/profile                       |
@@ -629,7 +629,7 @@ body( json )
 ### 1-9. 이메일 확인
 ### API
 ```javascript
-POST /api/auth/checkEmail
+POST /api/auth/check-email
 ```
 
 <br>
@@ -673,7 +673,7 @@ body( json )
 ### 1-10. 비밀번호 찾기/변경
 ### API
 ```javascript
-PATCH /api/auth/changePassword
+PATCH /api/auth/change-password
 ```
 
 <br>
@@ -755,7 +755,7 @@ body( json )
 ### 1-11. 이메일 인증 메일 전송
 #### API
 ```javascript
-POST /api/auth/sendVerifyEmail
+POST /api/auth/send-verify-email
 ```
 
 <br>
@@ -811,7 +811,7 @@ body( json )
 ### 1-12. 이메일 인증
 #### API
 ```javascript
-POST /api/auth/verfiyEmail
+POST /api/auth/verify-email
 ```
 
 <br>
@@ -937,7 +937,7 @@ GET /api/auth/session
 ### 1-15. 토큰 재발급
 #### API
 ```javascript
-POST /api/auth/refresh
+POST /api/auth/refresh-token
 ```
 
 <br>
@@ -971,7 +971,7 @@ POST /api/auth/refresh
 ### 1-16. 토큰 삭제
 #### API
 ```javascript
-DELETE /api/auth/deleteToken
+DELETE /api/auth/delete-token
 ```
 
 <br>
