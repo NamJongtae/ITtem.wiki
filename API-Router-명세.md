@@ -25,7 +25,7 @@
 | [1-14](#1-14-세션-쿠키-확인)  | 세션 쿠키 확인                 | GET    | /api/auth/session                  |
 | [1-15](#1-15-토큰-재발급) | 토근 재발급 | POST | /api/auth/refresh-token |
 | [1-16](#1-16-토큰-삭제)  | 토큰 삭제                      | DELETE | /api/auth/delete-token              |
-| [1-17](#1-17-로그아웃)  | 로그아웃                       | GET    | /api/auth/signout                  |
+| [1-17](#1-17-로그아웃)  | 로그아웃                       | POST    | /api/auth/signout                  |
 | [**2. 프로필**](#2-프로필)      |
 | [2-1](#2-1-나의-프로필-조회)  | 나의 프로필 조회               | GET    | /api/profile                       |
 | [2-2](#2-2-프로필-수정)  | 프로필 수정                    | PATCH  | /api/profile                       |
@@ -980,7 +980,7 @@ DELETE /api/auth/delete-token
 body( json )
 ```javascript
 {
-  email: String,
+  email: String
 }
 ```
 <br>
@@ -1007,7 +1007,17 @@ body( json )
 ### 1-17. 로그아웃
 #### API
 ```javascript
-GET /api/auth/signout
+POST /api/auth/signout
+```
+
+<br>
+
+#### Req
+body( json )
+```javascript
+{
+   uid: string
+}
 ```
 
 <br>
